@@ -114,4 +114,4 @@ Masar's code and original content (words, lessons, stories, drawings) are under 
 
 The voice, fonts, podcasts, audiobooks and game clips belong to their owners, listed in [THIRD-PARTY.md](THIRD-PARTY.md). Masar is an independent project and is not affiliated with Oxford or anyone else named here.
 
-<p align="center">Directed by ريـــــــــان | 5nee3a<br><a href="https://www.youtube.com/@5nee3a">Support the channel here</a></p>
+<p align="center"><sub>5nee3a · <a href="https://www.youtube.com/@5nee3a">Support the channel here</a></sub></p>

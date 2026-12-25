@@ -124,6 +124,6 @@ npm test
 
 الصوت والخطوط والبودكاست والكتب المسموعة ولقطات الألعاب لأصحابها، وتفاصيلها في [THIRD-PARTY.md](docs/THIRD-PARTY.md). مسار مشروع مستقل، ولا علاقة له بأكسفورد ولا بأي جهة مذكورة هنا.
 
-<p align="center">تم توجيه التطبيق بواسطة ريـــــــــان | 5nee3a<br><a href="https://www.youtube.com/@5nee3a">ادعموا القناة من هنا</a></p>
+<p align="center"><sub>5nee3a · <a href="https://www.youtube.com/@5nee3a">ادعموا القناة من هنا</a></sub></p>
 
 </div>

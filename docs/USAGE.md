@@ -166,6 +166,6 @@ npm test
 
 ---
 
-تم توجيه التطبيق بواسطة ريـــــــــان | 5nee3a<br>[ادعموا القناة من هنا](https://www.youtube.com/@5nee3a)
+<sub>5nee3a · [ادعموا القناة من هنا](https://www.youtube.com/@5nee3a)</sub>
 
 </div>
