@@ -415,6 +415,7 @@ export default {
   id: 'review',
   path: '/review',
   title: 'المراجعة',
+  session: true,
   nav: { label: 'المراجعة', icon: 'target', order: 3, href: '/review', mobile: true },
   render: (ctx) => new ReviewSession(ctx).el,
 };

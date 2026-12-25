@@ -1,4 +1,5 @@
-// سجل الأقسام: كل قسم وحدة مستقلة { id, path, title, nav?, chrome?, render(ctx) }.
+// سجل الأقسام: كل قسم وحدة مستقلة { id, path, title, nav?, chrome?, session?, render(ctx) }.
+// session: جلسة أسئلة أو محادثة، يختفي فيها آخر الصفحة حتى ما يطلع المتعلّم بضغطة غلط.
 // لإضافة قسم جديد: أنشئ ملفاً في features/ وأضفه هنا — يظهر تلقائياً في القائمة والتنقل.
 import onboarding from './onboarding.js';
 import dashboard from './dashboard.js';

@@ -22,11 +22,11 @@ export function applyLook() {
   const s = getState();
   if (!s) return;
   const skin = currentSkin();
-  const { mode } = s.profile.look;
+  const { mode, intro } = s.profile.look;
   const fixed = skin.modes === 'both' ? null : skin.modes;
   const theme = fixed || (mode === 'light' || mode === 'dark' ? mode : media?.matches ? 'dark' : 'light');
   const now = `${skin.id}|${theme}`;
-  if (!trial) try { localStorage.setItem(KEY, JSON.stringify({ skin: skin.id, mode, fixed })); } catch { /* وضع خاص */ }
+  if (!trial) try { localStorage.setItem(KEY, JSON.stringify({ skin: skin.id, mode, fixed, intro })); } catch { /* وضع خاص */ }
   if (now === applied) return;
   applied = now;
   const root = document.documentElement;

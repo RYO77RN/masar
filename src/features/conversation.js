@@ -69,6 +69,7 @@ const play = {
   id: 'conversation-play',
   path: '/conversation/:id',
   title: 'محادثة',
+  session: true,
   render(ctx) {
     const d = dialogueById(ctx.params.id);
     if (!d) { navigate('/conversation', { replace: true }); return h('div'); }

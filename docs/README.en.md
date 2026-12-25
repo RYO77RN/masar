@@ -19,10 +19,10 @@ Masar (مسار, "path") is a free, open source app that teaches English to Arab
 
 | Version | File | Difference |
 |---|---|---|
-| **Installer** | `Masar-Setup-1.9.0.exe` | Installs Masar and adds a desktop shortcut, no administrator rights needed |
-| **Portable** | `Masar-Portable-1.9.0.exe` | One file that opens without installing |
+| **Installer** | `Masar-Setup-1.9.2.exe` | Installs Masar and adds a desktop shortcut, no administrator rights needed |
+| **Portable** | `Masar-Portable-1.9.2.exe` | One file that opens without installing |
 
-Both files are on the [releases page](../../../releases/latest). Each is about 285 MB, mostly recorded speech, and runs on Windows 10 and 11.
+Both files are on the [releases page](../../../releases/latest). Each is about 290 MB, mostly recorded speech, and runs on Windows 10 and 11.
 
 > **On first launch** Windows may show "Windows protected your PC", because the app is not code signed. Choose **More info**, then **Run anyway**.
 > To check that your file is the original, compare its hash with `SHA256SUMS.txt`.
@@ -75,4 +75,4 @@ Masar's code and original content (words, lessons, stories, drawings) are under 
 
 The voice, fonts, podcasts, audiobooks and game clips belong to their owners, listed in [THIRD-PARTY.md](THIRD-PARTY.md). Masar is an independent project and is not affiliated with Oxford or anyone else named here.
 
-<p align="center">Directed by ريـــــــــان | 5nee3a</p>
+<p align="center">Directed by ريـــــــــان | 5nee3a<br><a href="https://www.youtube.com/@5nee3a">Support the channel here</a></p>

@@ -18,13 +18,17 @@ import { initTap } from './services/tap.js';
 let cleanups = [];
 const runCleanups = () => { cleanups.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); cleanups = []; };
 
-/** فحوصات دورية: الستريك + محفزات التقارير */
-export function housekeeping() {
+const intro = globalThis.masarIntro || { done: Promise.resolve(), ready() {} }; // مقدمة التشغيل (src/intro.js)
+
+/** فحوصات دورية: الستريك + محفزات التقارير. التنبيهات تنتظر shown حتى لا تظهر تحت المقدمة */
+export function housekeeping(shown = Promise.resolve()) {
   const events = update((s) => { s.meta.lastOpen = Date.now(); return dailyCheck(s, today()); });
   const reports = update((s) => runTriggers(s, getLogs()));
   reports.forEach(deliver);
-  events.forEach((e) => toast(e.text, e.kind === 'lost' ? 'warn' : 'info', 6000));
-  reports.forEach((r) => toast(`تقرير جديد: ${r.title}`, 'info', 5000));
+  shown.then(() => {
+    events.forEach((e) => toast(e.text, e.kind === 'lost' ? 'warn' : 'info', 6000));
+    reports.forEach((r) => toast(`تقرير جديد: ${r.title}`, 'info', 5000));
+  });
 }
 
 function onRoute(feature, params, path) {
@@ -47,7 +51,7 @@ function onRoute(feature, params, path) {
       mount(getViewEl(), h('div', { class: 'card error' }, h('h3', null, 'حدث خطأ في هذه الصفحة'), h('pre', { dir: 'ltr' }, String(err?.stack || err))));
     }
   };
-  setChrome(feature.chrome !== false);
+  setChrome(feature.chrome !== false, feature.session);
   setActive(path);
   document.title = `${feature.title} | مسار`;
   render();
@@ -64,7 +68,8 @@ async function boot() {
   for (const f of FEATURES) addRoute(f.path, f);
   mount(document.getElementById('app'), createShell(FEATURES));
   startRouter(onRoute);
-  if (getState().profile.onboarded) housekeeping();
+  intro.ready();
+  if (getState().profile.onboarded) housekeeping(intro.done);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && getState().profile.onboarded) housekeeping();
   });
@@ -72,6 +77,7 @@ async function boot() {
 
 boot().catch((err) => {
   console.error(err);
+  intro.ready();
   document.getElementById('app').innerHTML =
     '<div class="boot"><div class="boot-logo">مسار</div><p class="boot-msg">تعذّر تشغيل الموقع. افتح أدوات المطور (F12) لمعرفة السبب.</p></div>';
 });

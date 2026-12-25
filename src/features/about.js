@@ -3,7 +3,7 @@ import { h, en } from '../core/dom.js';
 import { APP } from '../config.js';
 import { FEEDS } from '../data/feeds.js';
 import { icon } from '../ui/icons.js';
-import { pageHeader, creditLine } from '../ui/components.js';
+import { pageHeader } from '../ui/components.js';
 
 const ext = (href, text) => h('a', { href, target: '_blank', rel: 'noopener', dir: 'ltr', class: 'pod-channel' }, text);
 const file = (href, text) => h('a', { href, target: '_blank', dir: 'ltr', class: 'pod-channel' }, text);
@@ -59,9 +59,7 @@ const about = {
             ['الخطوط برخصة SIL OFL 1.1: ', ext('https://github.com/IBM/plex', 'IBM Plex Sans Arabic'), '، ', ext('https://github.com/RedHatOfficial/Overpass', 'Overpass'), '، ', ext('https://github.com/namelatype/Marhey', 'Marhey'), '، ', ext('https://github.com/Gue3bara/Lemonada', 'Lemonada'), '، ', ext('https://github.com/originaltype/kufam', 'Kufam'), '، ', en('El Messiri')],
             ['الأيقونات من ', ext('https://lucide.dev', 'Lucide'), ' (ISC)'],
             ['مواعيد المراجعة بخوارزمية ', ext('https://github.com/open-spaced-repetition', 'FSRS')],
-            globalThis.masarDesktop ? ['نسخة ويندوز مبنية بـ ', ext('https://tauri.app', 'Tauri'), ' و Rust. رخص المكتبات: ', file('assets/app-licenses.txt', 'app-licenses.txt')] : null))),
-
-      creditLine());
+            globalThis.masarDesktop ? ['نسخة ويندوز مبنية بـ ', ext('https://tauri.app', 'Tauri'), ' و Rust. رخص المكتبات: ', file('assets/app-licenses.txt', 'app-licenses.txt')] : null))));
   },
 };
 

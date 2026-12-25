@@ -117,6 +117,22 @@ kbd { font-family: var(--font-en); font-size: 12px; line-height: 16px; border: 1
 .boot-logo { font-size: 40px; font-weight: 500; }
 .boot-msg { color: var(--muted); max-width: 26rem; }
 
+/* مقدمة التشغيل (src/intro.js): لون أول لقطة خلف الفيديو، وتذوب على التطبيق في آخرها */
+.has-intro { overflow: hidden; scrollbar-gutter: auto; }
+.intro { position: fixed; top: 0; left: 0; z-index: 200; width: 100vw; height: 100vh; height: 100dvh; background: #0d1d40; cursor: pointer; transition: opacity .45s var(--ease); }
+.intro.out { opacity: 0; pointer-events: none; }
+.intro video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 12% 45%; opacity: 0; }
+/* الطولية: على الآيباد يُقص أعلى الفيديو وأسفله، فنقص من فوق إلى القمر وليس أكثر */
+.intro.tall video { object-position: 70% 45%; object-position: 70% min(0px, max(100dvh - 177.78vw, -18.6vw)); }
+.intro.on video { opacity: 1; }
+@media (min-aspect-ratio: 2/1) { .intro video { object-position: 50% 24%; } }
+.intro-skip {
+  position: absolute; bottom: max(20px, env(safe-area-inset-bottom)); inset-inline-end: 20px; min-height: 40px; padding: 8px 20px; border: 0; border-radius: var(--btn-radius);
+  background: rgba(9, 18, 42, .5); color: #fff; font: 500 14px/24px var(--font-head); cursor: pointer; animation: intro-skip .4s .5s both;
+}
+.intro-skip:hover { background: rgba(9, 18, 42, .72); }
+@keyframes intro-skip { from { opacity: 0; } }
+
 /* ---------- اللوحة: توقيع مسار ---------- */
 .road-sign {
   position: relative; background: var(--sign); color: var(--sign-ink);
@@ -145,7 +161,7 @@ kbd { font-family: var(--font-en); font-size: 12px; line-height: 16px; border: 1
 /* ---------- الهيكل ---------- */
 .shell { display: grid; grid-template-columns: var(--sidebar) 1fr; min-height: 100vh; }
 .shell.no-chrome { grid-template-columns: 1fr; }
-.shell.no-chrome .sidebar, .shell.no-chrome .topbar, .shell.no-chrome .bottom-nav { display: none; }
+.shell.no-chrome .sidebar, .shell.no-chrome .topbar, .shell.no-chrome .bottom-nav, .shell.no-chrome .page-end, .shell.in-session .page-end { display: none; }
 .sidebar {
   position: sticky; top: 0; height: 100vh; overflow-y: auto;
   display: flex; flex-direction: column; padding: 16px 12px;
@@ -171,9 +187,9 @@ kbd { font-family: var(--font-en); font-size: 12px; line-height: 16px; border: 1
 .soon { margin-inline-start: auto; font-size: 13px; color: var(--muted); }
 .sidebar-foot { margin-top: auto; font-size: 13px; line-height: 20px; padding: 24px 12px 0; display: grid; gap: 8px; }
 .sidebar-foot p { margin: 0; }
-.credit { margin: 0; font-size: 13px; line-height: 20px; color: var(--muted); }
+.page-end { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin: 0 32px; padding: 20px 0 24px; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; color: var(--muted); }
+.page-end p { margin: 0; }
 .credit-by { white-space: nowrap; color: var(--ink-2); }
-.more-panel .credit { padding: 12px 12px 4px; }
 .center-page .notice { text-align: start; }
 .quiz-tip { text-align: center; margin: 12px 0 0; }
 
@@ -1161,7 +1177,10 @@ input[type="range"]:not(.pod-seek) { width: 100%; accent-color: var(--brand); }
   .brand-mobile { display: flex; }
   .topbar { padding: 0 16px; }
   .top-stats .level-badge { display: none; }
-  .view { padding: 20px 16px 96px; }
+  .view { padding: 20px 16px 32px; }
+  .shell.no-chrome .view, .shell.in-session .view { padding-bottom: 96px; }
+  .page-end { margin: 0 16px; padding: 20px 0 100px; }
+  .page-end:has(+ .audio-dock:not([hidden])) { padding-bottom: 20px; }
   .bottom-nav { display: flex; position: fixed; bottom: 0; inset-inline: 0; z-index: 30; background: var(--side); border-top: 1px solid var(--line); padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); }
   .bottom-item { flex: 1; display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border-radius: 8px; color: var(--muted); font-size: 13px; line-height: 16px; }
   .bottom-item.active { color: var(--ink); }
@@ -1257,7 +1276,7 @@ input[type="range"]:not(.pod-seek) { width: 100%; accent-color: var(--brand); }
 /* ---------- الطباعة (التقارير) ---------- */
 @media print {
   body { background: #fff; color: #000; }
-  .sidebar, .topbar, .bottom-nav, .no-print, .toasts { display: none !important; }
+  .sidebar, .topbar, .bottom-nav, .page-end, .no-print, .toasts { display: none !important; }
   .shell { display: block; }
   .view { padding: 0; }
   .card { border-color: #ccc; }

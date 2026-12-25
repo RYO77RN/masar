@@ -146,8 +146,7 @@ fn open_window(app: &AppHandle, dir: PathBuf, pack: Arc<pack::Pack>) -> tauri::R
         })
         .on_page_load(|w, load| {
             if load.event() == PageLoadEvent::Finished && !w.is_visible().unwrap_or(true) {
-                let _ = w.show();
-                let _ = w.set_focus();
+                shell::reveal(&w);
             }
         })
         .build()?;

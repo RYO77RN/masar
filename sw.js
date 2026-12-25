@@ -1,9 +1,9 @@
 // عامل الخدمة (Service Worker): يخلّي مسار يفتح حتى لو الخادم مطفي أو ما في إنترنت.
 // الاستراتيجية: الشبكة أولاً للملفات المحلية (فتصلك آخر نسخة دائماً)، والنسخة المحفوظة عند الانقطاع.
-const CACHE = 'masar-app-v13';
+const CACHE = 'masar-app-v15';
 const VOICE = 'masar-voice-1';   // تسجيلات النطق، اسم كل ملف فيه بصمته فلا يتغيّر محتواه
 const ENGINE = 'masar-engine-1'; // الصوت الطبيعي، يديره services/natural.js
-const CORE = ['./', './index.html', './manifest.webmanifest', './assets/css/app.css', './assets/css/fonts.css', './assets/css/skins.css', './src/look-early.js', './assets/icon.svg', './assets/icons/icon-192.png',
+const CORE = ['./', './index.html', './manifest.webmanifest', './assets/css/app.css', './assets/css/fonts.css', './assets/css/skins.css', './src/look-early.js', './src/intro.js', './assets/icon.svg', './assets/icons/icon-192.png',
   ...['plex-ar', 'plex-latin', 'overpass'].flatMap((f) => [400, 500, 600].map((w) => `./assets/fonts/${f}-${w}.woff2`)),
   ...['marhey-var', 'lemonada-var', 'kufam-var', 'messiri-700'].map((f) => `./assets/fonts/${f}.woff2`)];
 
@@ -46,13 +46,14 @@ self.addEventListener('fetch', (event) => {
     if (req.destination) event.respondWith(caches.match(url.href, { cacheName: ENGINE }).then((hit) => hit || fetch(req)));
     return;
   }
-  if (/\/assets\/voice\/[^/]+\.[0-9a-f]{8}\.bin$/.test(url.pathname)) event.respondWith(voiceFile(req, url));
+  if (/\/assets\/voice\/[^/]+\.[0-9a-f]{8}\.bin$/.test(url.pathname)) event.respondWith(savedFirst(VOICE, req, url));
+  else if (url.pathname.includes('/assets/intro/')) event.respondWith(savedFirst(CACHE, req, url)); // تبدأ فوراً، وتتجدد مع كل إصدار
   else event.respondWith(networkFirst(req, url));
 });
 
-/** المحفوظ أولاً، لأن محتوى الملف لا يتغيّر */
-async function voiceFile(req, url) {
-  const cache = await caches.open(VOICE);
+/** المحفوظ أولاً، لملف لا يتغيّر محتواه */
+async function savedFirst(name, req, url) {
+  const cache = await caches.open(name);
   const key = url.origin + url.pathname;
   const hit = await cache.match(key);
   if (hit) return hit;

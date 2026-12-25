@@ -5,7 +5,7 @@ import { getState, subscribe } from '../core/store.js';
 import { displayStreak } from '../engine/economy.js';
 import { today } from '../core/date.js';
 import { APP } from '../config.js';
-import { levelBadge, creditLine } from './components.js';
+import { levelBadge, pageEnd } from './components.js';
 import { createAudioDock } from './audioDock.js';
 
 let shell;
@@ -36,7 +36,7 @@ export function createShell(features) {
       f.nav.order >= 5 && items[i - 1]?.nav.order < 5 ? h('div', { class: 'nav-group' }, 'استخدم ما تعلّمته') : null,
       f.nav.order >= 10 && items[i - 1]?.nav.order < 10 ? h('div', { class: 'nav-group' }, 'حسابك') : null,
       link(f, 'nav-item')])),
-    h('div', { class: 'sidebar-foot muted' }, h('p', null, 'تقدّمك محفوظ على جهازك فقط'), creditLine()));
+    h('div', { class: 'sidebar-foot muted' }, h('p', null, 'تقدّمك محفوظ على جهازك فقط')));
 
   topStats = h('div', { class: 'top-stats' });
   const topbar = h('header', { class: 'topbar' },
@@ -48,7 +48,7 @@ export function createShell(features) {
   // الجوال: أهم الصفحات في الشريط السفلي، والباقي في قائمة "المزيد"
   const rest = items.filter((f) => !f.nav.mobile);
   const moreSheet = h('div', { class: 'more-sheet', hidden: true, onClick: (e) => { if (e.target === moreSheet || e.target.closest('a')) closeMore(); } },
-    h('div', { class: 'more-panel' }, rest.map((f) => link(f, 'nav-item')), creditLine()));
+    h('div', { class: 'more-panel' }, rest.map((f) => link(f, 'nav-item'))));
   const moreBtn = h('button', { class: 'bottom-item more-btn', type: 'button', 'aria-label': 'المزيد', 'aria-expanded': 'false', onClick: () => (moreSheet.hidden ? openMore() : closeMore()) },
     icon('menu', 20), h('span', { class: 'nav-label' }, 'المزيد'),
     rest.some((f) => f.nav.badge) ? h('span', { class: 'more-dot', 'data-badge': 'more', hidden: true }) : null);
@@ -60,7 +60,7 @@ export function createShell(features) {
   const bottom = h('nav', { class: 'bottom-nav', 'aria-label': 'التنقل السفلي' },
     items.filter((f) => f.nav.mobile).map((f) => link(f, 'bottom-item')), moreBtn);
 
-  shell = h('div', { class: 'shell' }, sidebar, h('div', { class: 'main-col' }, topbar, viewEl, createAudioDock()), moreSheet, bottom);
+  shell = h('div', { class: 'shell' }, sidebar, h('div', { class: 'main-col' }, topbar, viewEl, pageEnd(), createAudioDock()), moreSheet, bottom);
   subscribe(refreshTop);
   refreshTop();
   return shell;
@@ -68,8 +68,9 @@ export function createShell(features) {
 
 export const getViewEl = () => viewEl;
 
-export function setChrome(on) {
+export function setChrome(on, session = false) {
   shell?.classList.toggle('no-chrome', !on);
+  shell?.classList.toggle('in-session', session);
 }
 
 export function setActive(path) {

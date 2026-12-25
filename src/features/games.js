@@ -79,6 +79,7 @@ const play = {
   id: 'game-play',
   path: '/games/:id',
   title: 'لعبة',
+  session: true,
   render(ctx) {
     const g = GAMES.find((x) => x.id === ctx.params.id);
     if (!g) { navigate('/games'); return h('div'); }

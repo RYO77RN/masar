@@ -1,5 +1,5 @@
 // يطبّق الشكل المختار قبل أول رسم، عشان ما تومض الواجهة بالشكل الأصلي (البيانات نفسها تُقرأ بعده بلحظات).
-// النسخة هنا يكتبها services/look.js، ومصدر الحقيقة هو profile.look.
+// النسخة هنا يكتبها services/look.js، ومصدر الحقيقة هو profile.look. وتقرأ منها intro.js هل المقدمة مطفأة.
 (function () {
   var root = document.documentElement;
   var look = {};

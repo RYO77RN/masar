@@ -12,6 +12,7 @@ use windows::{
     core::{w, Interface, BOOL, HSTRING, PCWSTR, PWSTR},
     Win32::{
         Foundation::{HWND, POINT},
+        Graphics::Dwm::{DwmSetWindowAttribute, DWMWA_CLOAK},
         UI::{
             Input::KeyboardAndMouse::VK_F11,
             Shell::ShellExecuteW,
@@ -38,6 +39,32 @@ pub fn tell(text: &str) {
 pub fn ask(text: &str) -> bool {
     let style = MB_OKCANCEL | MB_ICONINFORMATION | MB_RIGHT | MB_RTLREADING;
     unsafe { MessageBoxW(None, &HSTRING::from(text), w!("مسار"), style) == IDOK }
+}
+
+/// يُظهر النافذة بعد ما ترسم الصفحة أول لقطة، وإلا ومضت فارغة بلون فاتح قبل المقدمة الليلية.
+/// WebView2 لا يرسم والنافذة مخفية، فنُظهرها محجوبة (cloak) ونرفع الحجب مع اللقطة، أو بعد نصف ثانية مهما صار.
+pub fn reveal<R: Runtime>(window: &WebviewWindow<R>) {
+    let hwnd = window.hwnd().map(|h| h.0 as isize).unwrap_or(0);
+    cloak(hwnd, true);
+    let _ = window.show();
+    let _ = window.set_focus();
+    let _ = window.with_webview(move |view| {
+        let frame = w!(r#"{"expression":"new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))","awaitPromise":true}"#);
+        let drawn = CallDevToolsProtocolMethodCompletedHandler::create(Box::new(move |_, _| {
+            cloak(hwnd, false);
+            Ok(())
+        }));
+        let _ = unsafe { view.controller().CoreWebView2().and_then(|v| v.CallDevToolsProtocolMethod(w!("Runtime.evaluate"), frame, &drawn)) };
+    });
+    std::thread::spawn(move || {
+        std::thread::sleep(std::time::Duration::from_millis(500));
+        cloak(hwnd, false);
+    });
+}
+
+fn cloak(hwnd: isize, on: bool) {
+    let on = BOOL::from(on);
+    let _ = unsafe { DwmSetWindowAttribute(HWND(hwnd as *mut _), DWMWA_CLOAK, &on as *const BOOL as *const _, size_of::<BOOL>() as u32) };
 }
 
 /// F11 ملء الشاشة، وحماية التقدّم من الحذف التلقائي، وقائمة الزر الأيمن: قص ونسخ ولصق بالعربي فقط

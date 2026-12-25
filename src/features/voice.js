@@ -152,6 +152,7 @@ const talk = {
   id: 'voice-talk',
   path: '/voice/:id',
   title: 'محادثة صوتية',
+  session: true,
   render(ctx) {
     const s = getState();
     const topic = ctx.params.id === 'free' ? freeTopic(ctx.query.t, s.profile.level) : topicById(ctx.params.id);

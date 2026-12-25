@@ -112,6 +112,7 @@ export default {
         currentSkin().modes === 'both' ? h('label', { class: 'field' }, h('span', null, 'الوضع'),
           h('select', { class: 'input', onChange: (e) => set((pp) => { pp.look.mode = e.target.value; }) },
             [['auto', 'حسب الجهاز'], ['light', 'فاتح'], ['dark', 'داكن']].map(([v, t]) => h('option', { value: v, selected: v === p.look.mode }, t)))) : null,
+        h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: p.look.intro, onChange: (e) => set((pp) => { pp.look.intro = e.target.checked; }) }), 'مقدمة قصيرة عند فتح التطبيق'),
         h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: p.look.tap.on, onChange: (e) => { set((pp) => { pp.look.tap.on = e.target.checked; }); ctx.refresh(); if (e.target.checked) tap.play(); } }), 'صوت عند الضغط على الأزرار'),
         p.look.tap.on ? h('div', { class: 'tap-row' },
           h('label', { class: 'field' }, h('span', { class: 'field-head' }, 'الصوت'),

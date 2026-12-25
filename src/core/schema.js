@@ -21,8 +21,8 @@ export function createInitialState() {
       autoplay: true,
       // المحادثة الصوتية: طريقة السماع (auto | browser | gemini | text) ونطق الردود والوضع بدون لمس
       voice: { input: 'auto', autoSpeak: true, handsFree: false, hideText: false },
-      // شكل الواجهة، ووضعه (auto | light | dark)، وصوت النقر (sound: auto = يتبع الشكل)
-      look: { skin: 'road', mode: 'auto', tap: { on: true, volume: 0.5, sound: 'auto' } },
+      // شكل الواجهة، ووضعه (auto | light | dark)، ومقدمة التشغيل، وصوت النقر (sound: auto = يتبع الشكل)
+      look: { skin: 'road', mode: 'auto', intro: true, tap: { on: true, volume: 0.5, sound: 'auto' } },
     },
     // بطاقات المفردات: المفتاح = معرف الكلمة "word|pos"
     cards: {},

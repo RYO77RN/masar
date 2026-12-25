@@ -179,6 +179,7 @@ const testPage = {
   id: 'test',
   path: '/test/:id',
   title: 'اختبار',
+  session: true,
   navId: 'path',
   render(ctx) {
     const s = getState();

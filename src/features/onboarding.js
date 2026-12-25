@@ -5,7 +5,7 @@ import { LEVELS, levelIndex, levelInfo } from '../data/levels.js';
 import { lexicon } from '../data/lexicon.js';
 import { GRAMMAR } from '../data/grammar/index.js';
 import { icon } from '../ui/icons.js';
-import { levelBadge, creditLine } from '../ui/components.js';
+import { levelBadge } from '../ui/components.js';
 import { placementQuiz, placementNote } from '../ui/quiz.js';
 import { setLevel } from '../engine/path.js';
 import { navigate } from '../core/router.js';
@@ -53,8 +53,7 @@ export default {
         h('label', { class: 'field' }, h('span', null, 'اسمك (اختياري)'), input),
         h('button', { class: 'btn btn-primary btn-lg', onClick: () => go(1) }, 'ابدأ'),
         undoNotice(),
-        h('button', { class: 'link', type: 'button', onClick: receiveProgress }, icon('upload', 16), 'عندك تقدّم من جهاز ثاني؟ استلمه'),
-        creditLine());
+        h('button', { class: 'link', type: 'button', onClick: receiveProgress }, icon('upload', 16), 'عندك تقدّم من جهاز ثاني؟ استلمه'));
     }
 
     // المسار مرتّب: تبدأ من الصفر، أو من المستوى اللي يثبته الاختبار (أو أي مستوى أسهل منه)

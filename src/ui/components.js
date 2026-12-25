@@ -118,6 +118,8 @@ export function pageHeader(title, subtitle, extra) {
 
 export { en };
 
-/** «تم توجيه التطبيق بواسطة …» */
-export const creditLine = () => h('p', { class: 'credit' }, `${APP.credit.text} `,
-  h('span', { class: 'credit-by' }, h('bdi', null, APP.credit.name), ' | ', h('bdi', { dir: 'ltr' }, APP.credit.handle)));
+/** آخر كل صفحة: «تم توجيه التطبيق بواسطة …» ورابط القناة. الاسم هنا فقط، لا في أعلى التطبيق ولا في القوائم */
+export const pageEnd = () => h('footer', { class: 'page-end' },
+  h('p', null, `${APP.credit.text} `,
+    h('span', { class: 'credit-by' }, h('bdi', null, APP.credit.name), ' | ', h('bdi', { dir: 'ltr' }, APP.credit.handle))),
+  h('a', { class: 'btn btn-ghost btn-sm', href: APP.channel.url, target: '_blank', rel: 'noopener' }, icon('play', 16), APP.channel.text));

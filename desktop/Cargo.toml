@@ -1,6 +1,6 @@
 [package]
 name = "masar"
-version = "1.9.0"
+version = "1.9.2"
 description = "مسار: تعلّم الإنجليزية من A1 إلى C1 بالعربي"
 edition = "2021"
 rust-version = "1.92"
@@ -16,7 +16,7 @@ tauri-plugin-single-instance = "2.5"
 serde_json = "1"
 miniz_oxide = "0.8"
 webview2-com = "0.39"
-windows = { version = "0.62", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse", "Win32_Graphics_Gdi"] }
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse", "Win32_Graphics_Gdi", "Win32_Graphics_Dwm"] }
 
 [profile.release]
 opt-level = "s"
