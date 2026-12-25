@@ -1,0 +1,24 @@
+{
+ "v": "a99553a188",
+ "files": {
+  "dict.txt": 4523908,
+  "voice-f.bin": 522240,
+  "voice-m.bin": 522240,
+  "kokoro-0.bin": 20000000,
+  "kokoro-1.bin": 20000000,
+  "kokoro-2.bin": 20000000,
+  "kokoro-3.bin": 20000000,
+  "kokoro-4.bin": 12361148,
+  "ort.wasm.min.mjs": 53725,
+  "ort-wasm-simd-threaded.mjs": 24738,
+  "ort-wasm-simd-threaded.wasm": 14848852
+ },
+ "model": [
+  "kokoro-0.bin",
+  "kokoro-1.bin",
+  "kokoro-2.bin",
+  "kokoro-3.bin",
+  "kokoro-4.bin"
+ ],
+ "size": 112856851
+}

@@ -1,0 +1,8 @@
+{
+  "name": "masar-desktop",
+  "private": true,
+  "description": "أداة بناء تطبيق ويندوز (Tauri CLI)",
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

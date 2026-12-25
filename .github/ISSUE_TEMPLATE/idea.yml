@@ -1,0 +1,14 @@
+name: فكرة أو اقتراح
+description: شيء تتمنى يكون في مسار
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ما الفكرة؟
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: كيف تساعد المتعلّم؟

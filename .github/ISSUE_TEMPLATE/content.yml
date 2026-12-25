@@ -1,0 +1,17 @@
+name: تصحيح في المحتوى
+description: ترجمة أو مثال أو درس أو نطق فيه غلط
+labels: [content]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: أين الغلط؟
+      placeholder: كلمة plate في مستوى A2، أو اسم القصة أو الدرس
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: ما الغلط، وما الصحيح؟
+    validations:
+      required: true

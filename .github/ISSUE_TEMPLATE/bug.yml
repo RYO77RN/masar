@@ -1,0 +1,41 @@
+name: خطأ في التطبيق
+description: شيء لا يعمل، أو يعمل بشكل غلط
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: ماذا حصل؟
+      description: اكتب ما حصل وما كنت تتوقعه. صورة للشاشة تساعد كثيراً.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: كيف نكرّر الخطأ؟
+      placeholder: |
+        1. افتح القصص
+        2. اضغط على ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: أين تستخدم مسار؟
+      options:
+        - تطبيق ويندوز (التثبيت)
+        - تطبيق ويندوز (المحمولة)
+        - الموقع في المتصفح
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: رقم الإصدار
+      description: تجده في الإعدادات، ثم «الخصوصية والحقوق».
+      placeholder: 1.8.1
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: لا تضع مفتاح Gemini ولا أي معلومة خاصة. كل ما تكتبه هنا يراه الجميع.

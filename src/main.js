@@ -1,0 +1,77 @@
+// نقطة البداية: تحميل البيانات المحفوظة ← المعجم ← فحص الستريك والتقارير ← الواجهة والتنقل.
+import { initStore, getState, update, getLogs } from './core/store.js';
+import { lexicon } from './data/lexicon.js';
+import { addRoute, startRouter, navigate } from './core/router.js';
+import { mount, h } from './core/dom.js';
+import { today } from './core/date.js';
+import { FEATURES } from './features/registry.js';
+import { createShell, setActive, setChrome, getViewEl } from './ui/layout.js';
+import { toast } from './ui/components.js';
+import { dailyCheck } from './engine/economy.js';
+import { runTriggers } from './engine/reports.js';
+import { deliver } from './services/notify.js';
+import { initPWA } from './services/pwa.js';
+import { initVoiceNotice } from './ui/voiceNotice.js';
+import { initLook } from './services/look.js';
+import { initTap } from './services/tap.js';
+
+let cleanups = [];
+const runCleanups = () => { cleanups.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); cleanups = []; };
+
+/** فحوصات دورية: الستريك + محفزات التقارير */
+export function housekeeping() {
+  const events = update((s) => { s.meta.lastOpen = Date.now(); return dailyCheck(s, today()); });
+  const reports = update((s) => runTriggers(s, getLogs()));
+  reports.forEach(deliver);
+  events.forEach((e) => toast(e.text, e.kind === 'lost' ? 'warn' : 'info', 6000));
+  reports.forEach((r) => toast(`تقرير جديد: ${r.title}`, 'info', 5000));
+}
+
+function onRoute(feature, params, path) {
+  const s = getState();
+  if (!s.profile.onboarded && feature?.id !== 'onboarding') { navigate('/welcome', { replace: true }); return; }
+  if (!feature) { navigate('/', { replace: true }); return; }
+
+  const ctx = {
+    params,
+    query: params.query || {},
+    onCleanup: (fn) => cleanups.push(fn),
+    refresh: () => render(),
+  };
+  const render = () => {
+    runCleanups();
+    try {
+      mount(getViewEl(), feature.render(ctx));
+    } catch (err) {
+      console.error(err);
+      mount(getViewEl(), h('div', { class: 'card error' }, h('h3', null, 'حدث خطأ في هذه الصفحة'), h('pre', { dir: 'ltr' }, String(err?.stack || err))));
+    }
+  };
+  setChrome(feature.chrome !== false);
+  setActive(path);
+  document.title = `${feature.title} | مسار`;
+  render();
+  scrollTo(0, 0);
+}
+
+async function boot() {
+  initPWA();
+  initVoiceNotice();
+  await initStore();
+  initLook();
+  initTap();
+  lexicon.init(getState().custom.words);
+  for (const f of FEATURES) addRoute(f.path, f);
+  mount(document.getElementById('app'), createShell(FEATURES));
+  startRouter(onRoute);
+  if (getState().profile.onboarded) housekeeping();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && getState().profile.onboarded) housekeeping();
+  });
+}
+
+boot().catch((err) => {
+  console.error(err);
+  document.getElementById('app').innerHTML =
+    '<div class="boot"><div class="boot-logo">مسار</div><p class="boot-msg">تعذّر تشغيل الموقع. افتح أدوات المطور (F12) لمعرفة السبب.</p></div>';
+});

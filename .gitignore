@@ -1,0 +1,14 @@
+# نسخ التطبيق الجاهزة: تُرفع في صفحة الإصدارات وليس هنا
+release/
+
+# ملفات البناء
+node_modules/
+desktop/target/
+desktop/gen/
+
+# خاص بجهازك
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

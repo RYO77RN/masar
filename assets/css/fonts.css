@@ -1,0 +1,16 @@
+/* خطوط مخزّنة داخل التطبيق (رخصة SIL OFL 1.1) — تعمل بدون إنترنت.
+   Plex Arabic للعربية، وOverpass للإنجليزية (مبني على خط لوحات الطرق Highway Gothic). */
+@font-face { font-family: "Masar Ar"; font-weight: 400; font-display: swap; src: url("../fonts/plex-ar-400.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+@font-face { font-family: "Masar Ar"; font-weight: 500; font-display: swap; src: url("../fonts/plex-ar-500.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+@font-face { font-family: "Masar Ar"; font-weight: 600; font-display: swap; src: url("../fonts/plex-ar-600.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200F; }
+@font-face { font-family: "Masar Ar"; font-weight: 400; font-display: swap; src: url("../fonts/plex-latin-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DC, U+2000-200B, U+2010-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: "Masar Ar"; font-weight: 500; font-display: swap; src: url("../fonts/plex-latin-500.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DC, U+2000-200B, U+2010-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: "Masar Ar"; font-weight: 600; font-display: swap; src: url("../fonts/plex-latin-600.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DC, U+2000-200B, U+2010-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
+@font-face { font-family: "Overpass"; font-weight: 400; font-display: swap; src: url("../fonts/overpass-400.woff2") format("woff2"); }
+@font-face { font-family: "Overpass"; font-weight: 500; font-display: swap; src: url("../fonts/overpass-500.woff2") format("woff2"); }
+@font-face { font-family: "Overpass"; font-weight: 600; font-display: swap; src: url("../fonts/overpass-600.woff2") format("woff2"); }
+/* خطوط الأشكال: تُحمّل فقط عند استخدام الشكل */
+@font-face { font-family: "Marhey"; font-weight: 400 700; font-display: swap; src: url("../fonts/marhey-var.woff2") format("woff2"); }
+@font-face { font-family: "Lemonada"; font-weight: 400 700; font-display: swap; src: url("../fonts/lemonada-var.woff2") format("woff2"); }
+@font-face { font-family: "Kufam"; font-weight: 500 800; font-display: swap; src: url("../fonts/kufam-var.woff2") format("woff2"); }
+@font-face { font-family: "El Messiri"; font-weight: 500 700; font-display: swap; src: url("../fonts/messiri-700.woff2") format("woff2"); }

@@ -1,0 +1,103 @@
+// الهيكل العام: شريط جانبي (سطح المكتب) + شريط سفلي (الجوال) + شريط علوي للنقاط والستريك.
+import { h } from '../core/dom.js';
+import { icon } from './icons.js';
+import { getState, subscribe } from '../core/store.js';
+import { displayStreak } from '../engine/economy.js';
+import { today } from '../core/date.js';
+import { APP } from '../config.js';
+import { levelBadge, creditLine } from './components.js';
+import { createAudioDock } from './audioDock.js';
+
+let shell;
+let viewEl;
+let topStats;
+let navLinks = [];
+let moreBtnEl = null;
+let moreHrefs = [];
+
+export function createShell(features) {
+  const items = features.filter((f) => f.nav).sort((a, b) => a.nav.order - b.nav.order);
+
+  const link = (f, cls) => {
+    const a = h('a', { href: '#' + f.nav.href, class: cls, 'data-href': f.nav.href },
+      icon(f.nav.icon, 20),
+      h('span', { class: 'nav-label' }, (cls === 'bottom-item' && f.nav.short) || f.nav.label),
+      f.nav.badge ? h('span', { class: 'nav-badge', 'data-badge': f.id, hidden: true }) : null,
+      f.nav.soon ? h('span', { class: 'soon' }, 'قريباً') : null);
+    navLinks.push(a);
+    return a;
+  };
+
+  const sidebar = h('nav', { class: 'sidebar', 'aria-label': 'التنقل' },
+    h('a', { class: 'brand', href: '#/' },
+      h('span', { class: 'brand-mark' }, icon('road', 18)),
+      h('span', { class: 'brand-text' }, h('strong', null, APP.name), h('small', { class: 'en', dir: 'ltr' }, APP.nameEn))),
+    h('div', { class: 'nav-list' }, items.map((f, i) => [
+      f.nav.order >= 5 && items[i - 1]?.nav.order < 5 ? h('div', { class: 'nav-group' }, 'استخدم ما تعلّمته') : null,
+      f.nav.order >= 10 && items[i - 1]?.nav.order < 10 ? h('div', { class: 'nav-group' }, 'حسابك') : null,
+      link(f, 'nav-item')])),
+    h('div', { class: 'sidebar-foot muted' }, h('p', null, 'تقدّمك محفوظ على جهازك فقط'), creditLine()));
+
+  topStats = h('div', { class: 'top-stats' });
+  const topbar = h('header', { class: 'topbar' },
+    h('a', { class: 'brand brand-mobile', href: '#/' }, h('span', { class: 'brand-mark' }, icon('road', 18)), h('strong', null, APP.name)),
+    h('div', { class: 'top-spacer' }),
+    topStats);
+
+  viewEl = h('main', { class: 'view', id: 'view', tabindex: '-1' });
+  // الجوال: أهم الصفحات في الشريط السفلي، والباقي في قائمة "المزيد"
+  const rest = items.filter((f) => !f.nav.mobile);
+  const moreSheet = h('div', { class: 'more-sheet', hidden: true, onClick: (e) => { if (e.target === moreSheet || e.target.closest('a')) closeMore(); } },
+    h('div', { class: 'more-panel' }, rest.map((f) => link(f, 'nav-item')), creditLine()));
+  const moreBtn = h('button', { class: 'bottom-item more-btn', type: 'button', 'aria-label': 'المزيد', 'aria-expanded': 'false', onClick: () => (moreSheet.hidden ? openMore() : closeMore()) },
+    icon('menu', 20), h('span', { class: 'nav-label' }, 'المزيد'),
+    rest.some((f) => f.nav.badge) ? h('span', { class: 'more-dot', 'data-badge': 'more', hidden: true }) : null);
+  function openMore() { moreSheet.hidden = false; moreBtn.setAttribute('aria-expanded', 'true'); }
+  function closeMore() { moreSheet.hidden = true; moreBtn.setAttribute('aria-expanded', 'false'); }
+  addEventListener('hashchange', closeMore);
+  moreBtnEl = moreBtn;
+  moreHrefs = rest.map((f) => f.nav.href);
+  const bottom = h('nav', { class: 'bottom-nav', 'aria-label': 'التنقل السفلي' },
+    items.filter((f) => f.nav.mobile).map((f) => link(f, 'bottom-item')), moreBtn);
+
+  shell = h('div', { class: 'shell' }, sidebar, h('div', { class: 'main-col' }, topbar, viewEl, createAudioDock()), moreSheet, bottom);
+  subscribe(refreshTop);
+  refreshTop();
+  return shell;
+}
+
+export const getViewEl = () => viewEl;
+
+export function setChrome(on) {
+  shell?.classList.toggle('no-chrome', !on);
+}
+
+export function setActive(path) {
+  const first = '/' + (path.split('/')[1] || '');
+  const base = first === '/test' ? '/path' : first; // الاختبارات جزء من المسار
+  for (const a of navLinks) {
+    const href = a.dataset.href;
+    a.classList.toggle('active', href === '/' ? path === '/' : base === href);
+  }
+  moreBtnEl?.classList.toggle('active', moreHrefs.includes(base));
+}
+
+function refreshTop() {
+  const s = getState();
+  if (!s || !topStats) return;
+  const streak = displayStreak(s, today());
+  const goalDone = s.economy.lastGoalDay === today();
+  const unread = s.reports.filter((r) => !r.read).length;
+  topStats.replaceChildren(
+    levelBadge(s.profile.level),
+    h('a', { class: `pill pill-streak ${goalDone ? 'lit' : ''}`, href: '#/', title: goalDone ? 'حققت هدف اليوم' : 'أكمل هدف اليوم لتزيد الستريك' },
+      icon('flame', 16), h('span', null, streak),
+      s.economy.freezes ? h('span', { class: 'freeze-dot', title: `${s.economy.freezes} تجميد` }, icon('snow', 12)) : null),
+    h('a', { class: 'pill pill-points', href: '#/shop', title: 'نقاطك، تصرفها في المتجر' }, icon('gem', 16), h('span', null, s.economy.points)),
+    h('a', { class: 'pill pill-bell', href: '#/reports', title: 'التقارير', 'aria-label': `التقارير${unread ? ` (${unread} جديد)` : ''}` },
+      icon('bell', 16), unread ? h('span', { class: 'dot' }, unread) : null));
+  for (const b of document.querySelectorAll('[data-badge="reports"], [data-badge="more"]')) {
+    b.hidden = !unread;
+    b.textContent = unread;
+  }
+}

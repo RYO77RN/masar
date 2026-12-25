@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.bin binary
+*.wasm binary
+*.woff2 binary
+*.bmp binary
+*.ico binary
+*.png binary
+assets/voice/engine/** linguist-vendored
+tools/voice/recorded.json linguist-generated
+src/data/units.js linguist-generated
+desktop/Cargo.lock linguist-generated

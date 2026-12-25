@@ -1,0 +1,17 @@
+{
+  "name": "englishpath",
+  "version": "1.8.1",
+  "private": true,
+  "description": "مسار — بيئة تعلّم الإنجليزية: مفردات A1–C1 بنظام الاسترجاع المتباعد FSRS، قصص لكل مستوى، تحليل نقاط الضعف، تقارير، ونظام نقاط.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/server.js",
+    "build:web": "node tools/build-web.mjs",
+    "build:exe": "node tools/build-exe.mjs",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
