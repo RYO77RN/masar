@@ -378,7 +378,7 @@ Nobody moved. The lords looked at one face, then at the other. "It's the strange
 "But what did you use it for, Tom?" asked Edward later. Tom's face went red. "I didn't know what it was," he said. "I used it to crack nuts."
 Miles Hendon stood in the palace and rubbed his eyes. Was that his poor mad boy, up there on the throne? There was one way to find out. He took a chair and sat down in front of the king. A soldier caught his arm. "Don't touch him!" said the king. "He has the right."
 Edward was king for only a few years, but he was a kind one. Tom never went back to Offal Court, and neither did his mother and sisters. And when a lord told the king that some law was not really so hard, Edward used to look at him and say, "What do you know about it? I and my people know, but not you."
-@g throne|n|عرش; archbishop|n|رئيس الأساقفة; prove|v|يثبت; murmur|v|يهمهم; crack|v|يكسر; nut|n|جوزة، مكسّرات; rub|v|يفرك; pale|adj|شاحب; pull|v|يسحب; armour|n|درع; hurry|v|يُسرع
+@g throne|n|عرش; archbishop|n|رئيس الأساقفة; prove|v|يثبت; murmur|v|يهمهم; crack|v|يكسر; nut|n|جوزة، مكسّرات; rub|v|يفرك; pale|adj|شاحب; pull|v|يسحب; armour|n|درع; hurry|v|يُسرع; rang|v|دوّى
 @q Why did the crown lose its value for Tom? | It was too heavy | *He had denied his own mother | The people didn't like him
 @q How did they know the real king? | *He knew where the Great Seal was | He had better clothes | Miles told them
 @q What had Tom used the seal for? | To sign papers | To play in the garden | *To crack nuts

@@ -48,22 +48,27 @@ export function sharesMeaning(a, b) {
 
 function distractors(entry, field, n, confusions) {
   const target = entry[field].toLowerCase();
-  const scored = [];
+  const word = entry.w.toLowerCase();
+  const mixed = []; // خلطها المتعلّم من قبل
+  const best = []; // أفضل 10 مرشحين. الحساب الثقيل فقط لمن يقدر يدخلها، فالسؤال سريع مهما كبرت القائمة
   for (const e of lexicon.all()) {
-    if (e.id === entry.id || e[field].toLowerCase() === target || sharesMeaning(e, entry)) continue;
-    let score = Math.random() * 0.6;
-    if (e.pos === entry.pos) score += 1;
-    if (e.level === entry.level) score += 0.5;
-    if (field === 'w') score += similarity(e.w.toLowerCase(), entry.w.toLowerCase()) * 1.5;
+    if (e.id === entry.id) continue;
     const conf = confusions[`${entry.id}>${e.id}`] || 0;
-    if (conf) score += 3 + conf;
-    scored.push({ e, score });
+    let score = Math.random() * 0.6 + (e.pos === entry.pos ? 1 : 0) + (e.level === entry.level ? 0.5 : 0);
+    const floor = best.length < 10 ? -1 : best[9].score;
+    if (!conf && score + (field === 'w' ? 1.5 : 0) <= floor) continue;
+    if (field === 'w') score += similarity(e.w.toLowerCase(), word) * 1.5;
+    if (!conf && score <= floor) continue;
+    if (e[field].toLowerCase() === target || sharesMeaning(e, entry)) continue;
+    if (conf) { mixed.push({ e, score: score + conf }); continue; }
+    best.splice(best.findLastIndex((x) => x.score >= score) + 1, 0, { e, score });
+    if (best.length > 10) best.pop();
   }
-  scored.sort((a, b) => b.score - a.score);
+  mixed.sort((x, y) => y.score - x.score);
   const picked = [];
   const seen = new Set([target]);
   // خلطات سابقة أولاً، ثم عيّنة متنوعة من أفضل المرشحين
-  const top = [...scored.filter((x) => confusions[`${entry.id}>${x.e.id}`]), ...shuffle(scored.slice(0, 10))];
+  const top = [...mixed, ...shuffle(best)];
   for (const { e } of top) {
     const key = e[field].toLowerCase();
     if (seen.has(key)) continue;

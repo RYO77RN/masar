@@ -10,7 +10,7 @@ import { createInitialState } from '../src/core/schema.js';
 import { buildQueue } from '../src/engine/session.js';
 import {
   levelUnits, unitById, unitOf, unitStatus, currentUnit, nextNew, unitTest, levelTest, passed, needed, finishUnit, finishLevel,
-  setLevel, placement, isWordOpen, isLevelOpen, openWords, testReady, levelTestReady, unitProgress,
+  setLevel, placement, coreWords, isWordOpen, isLevelOpen, openWords, testReady, levelTestReady, unitProgress,
 } from '../src/engine/path.js';
 import { wordGrid, lineBetween, lookAlikes, truthCard } from '../src/engine/gameLogic.js';
 import { sharesMeaning } from '../src/engine/questions.js';
@@ -41,6 +41,14 @@ test('كل كلمة في المعجم داخل وحدة واحدة بالضبط�
 test('كل دروس القواعد موزّعة على الوحدات', () => {
   const ids = LEVEL_IDS.flatMap((l) => levelUnits(l).flatMap((u) => u.lessons || []));
   assert.deepEqual([...ids].sort(), GRAMMAR.map((g) => g.id).sort());
+});
+
+test('زيادة الكلمات لا تحرّك درساً ولا تصعّب تحديد المستوى: كلاهما من الوحدات الأولى', () => {
+  assert.deepEqual(LEVEL_IDS.map((l) => coreWords(l).length), [829, 860, 1334, 1419, 1283]);
+  for (const l of LEVEL_IDS) {
+    const core = new Set(coreWords(l));
+    for (const u of levelUnits(l)) if (u.lessons) assert.ok(core.has(lexicon.get(u.ids[0])), u.id);
+  }
 });
 
 test('المبتدئ: وحدة واحدة مفتوحة، والكلمات الجديدة منها فقط حتى ينجح في اختبارها', () => {

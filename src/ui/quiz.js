@@ -1,10 +1,9 @@
 // اختبار: أسئلة متتالية بلا تلميح، تُصحّح فوراً. يستخدمه اختبار الوحدة والمستوى وتحديد المستوى.
-import { h, en } from '../core/dom.js';
+import { h, en, replace } from '../core/dom.js';
 import { getState } from '../core/store.js';
 import { LEVEL_IDS } from '../data/levels.js';
-import { lexicon } from '../data/lexicon.js';
 import { buildQuestion } from '../engine/questions.js';
-import { placement } from '../engine/path.js';
+import { placement, coreWords } from '../engine/path.js';
 import { PATH } from '../config.js';
 import { sample } from '../core/util.js';
 import { speech } from '../services/speech.js';
@@ -56,7 +55,7 @@ export function quiz({ title, total = null, max = total, tip = null, next, onAns
     if (!item) { state = null; removeEventListener('keydown', onKey); onDone(results); return; }
     const q = buildQuestion(item.entry, item.type, { confusions: getState().stats.confusions });
     const view = questionView(q, { onAnswer: answer });
-    el.replaceChildren(
+    replace(el,
       h('div', { class: 'review-top' },
         h('button', { class: 'icon-btn', 'aria-label': 'خروج', title: 'خروج', onClick: onExit }, icon('x', 20)),
         progressBar(results.length / max, { label: title }),
@@ -76,7 +75,7 @@ export const placementNote = () => h('p', { class: 'notice warn-notice' }, icon(
 
 /** اختبار تحديد المستوى: يبدأ من A1 ويصعد ما دمت تعرف معظم كلمات المستوى. onDone(level, results) */
 export function placementQuiz({ onDone, onExit, onCleanup }) {
-  const asked = PATH.place.map(([ask], i) => sample(lexicon.byLevel(LEVEL_IDS[i]).filter((e) => e.source === 'core' && e.pos !== 'phr'), ask));
+  const asked = PATH.place.map(([ask], i) => sample(coreWords(LEVEL_IDS[i]).filter((e) => e.pos !== 'phr'), ask));
   const state = (results) => placement(results.map((r) => r.correct));
   return quiz({
     title: 'اختبار تحديد المستوى',

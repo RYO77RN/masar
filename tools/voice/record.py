@@ -20,6 +20,7 @@ CARRIER = 'ðə nˈɛkst wˈɜɹd ɪz: '
 SAID = 'ʃi sˈɛd: '
 SHORT = 25  # جملة أقصر من كذا يصير لها نفس الشيء أحياناً، فتُنطق بعد SAID وتُقص
 HERE = os.path.dirname(os.path.abspath(__file__))
+MISSED = []  # كلمات ليست في قاموس النطق: تسقط من الجملة بصمت، فنكتبها في آخر التسجيل
 
 
 def make_g2p():
@@ -27,6 +28,12 @@ def make_g2p():
     g = en.G2P(trf=False, british=False, fallback=None, unk='')
     g.lexicon.golds.update(json.load(open(os.path.join(HERE, 'names.json'), encoding='utf-8')))
     return g
+
+
+def sounds(g, text):
+    ps, tokens = g(text)
+    MISSED.extend(t.text for t in tokens if not t.phonemes and re.search(r'[^\W_]', t.text))
+    return ps
 
 
 def clean(t):
@@ -39,13 +46,13 @@ def word_phonemes(g, text, pos):
     """كلمة منفردة: ننطقها بشكلها الكامل المشدّد، وبحسب نوعها (record اسم أو فعل)"""
     w = clean(text)
     if ' ' in w or not re.fullmatch(r"[^\W\d_]+(?:'[^\W\d_]+)?", w):
-        return g(w)[0]
+        return sounds(g, w)
     from misaki.en import TokenContext
     gold = g.lexicon.golds.get(w) or g.lexicon.golds.get(w.lower())
     if isinstance(gold, dict):
         ps = gold.get('None') or gold.get(TAG.get(pos, ''), gold['DEFAULT']) or gold['DEFAULT']
     else:
-        ps = g.lexicon.get_word(w, {'v': 'VB', 'n': 'NN', 'adj': 'JJ', 'adv': 'RB'}.get(pos, 'NN'), None, TokenContext())[0] or g(w)[0]
+        ps = g.lexicon.get_word(w, {'v': 'VB', 'n': 'NN', 'adj': 'JJ', 'adv': 'RB'}.get(pos, 'NN'), None, TokenContext())[0] or sounds(g, w)
     ps = {'a': 'ˈA', 'the': 'ðˈə', 'i': 'ˈI', 'am': 'ˈæm', 'an': 'ˈæn', 'to': 'tˈu', 'of': 'ˈʌv', 'and': 'ˈænd', 'for': 'fˈɔɹ', 'at': 'ˈæt', 'us': 'ˈʌs', 'as': 'ˈæz', 'or': 'ˈɔɹ', 'from': 'fɹˈʌm'}.get(w.lower(), ps)
     if ps and 'ˈ' not in ps:
         ps = ps.replace('ˌ', 'ˈ', 1) if 'ˌ' in ps else re.sub(r'([AIOWYaiuæɑɔəɛɜɪʊʌᵻ])', r'ˈ\1', ps, count=1)
@@ -64,7 +71,7 @@ def chunks(g, text):
             out.append(s)
     ps, cur = [], ''
     for s in out:
-        p = g(s)[0].strip()
+        p = sounds(g, s).strip()
         if cur and len(cur) + len(p) > 260:
             ps.append(cur)
             cur = p
@@ -224,7 +231,10 @@ def main():
     [t.start() for t in ths]
     t0, sec = time.time(), 0
     for i, (c, sig) in enumerate(todo, 1):
+        before = len(MISSED)
         x, ps = synth(e, g, c)
+        if len(MISSED) > before:
+            sig = None  # تُسجَّل من جديد في المرة القادمة، بعد إضافة الكلمة إلى names.json
         sec += len(x) / SR
         q.put((c, sig, x, ps))
         if i % 250 == 0:
@@ -234,6 +244,8 @@ def main():
     [t.join() for t in ths]
     json.dump(M, open(manifest, 'w', encoding='utf-8'), ensure_ascii=False)
     print('done', len(todo), f'{sec / 3600:.2f}h audio in {time.time() - t0:.0f}s')
+    if MISSED:
+        print('NO SOUND, add to names.json and run again:', ', '.join(sorted(set(MISSED))))
 
 
 if __name__ == '__main__':

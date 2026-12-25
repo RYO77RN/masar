@@ -128,7 +128,7 @@ wake up|v|يستيقظ|I wake up at six.
 get up|v|ينهض من السرير|I get up early on Sundays.
 sit down|v|يجلس|Sit down, please.
 stand up|v|يقف|Stand up, everyone.
-do|v|يفعل|What do you do on Fridays?
+do|v|يفعل|I do my homework after school.
 say|v|يقول|Say your name.
 turn on|v|يشغّل|Turn on the TV.
 turn off|v|يطفئ|Turn off the light.

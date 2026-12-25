@@ -19,10 +19,10 @@ Masar (مسار, "path") is a free, open source app that teaches English to Arab
 
 | Version | File | Difference |
 |---|---|---|
-| **Installer** | `Masar-Setup-1.8.1.exe` | Installs Masar and adds a desktop shortcut, no administrator rights needed |
-| **Portable** | `Masar-Portable-1.8.1.exe` | One file that opens without installing |
+| **Installer** | `Masar-Setup-1.9.0.exe` | Installs Masar and adds a desktop shortcut, no administrator rights needed |
+| **Portable** | `Masar-Portable-1.9.0.exe` | One file that opens without installing |
 
-Both files are on the [releases page](../../../releases/latest). Each is about 220 MB, mostly recorded speech, and runs on Windows 10 and 11.
+Both files are on the [releases page](../../../releases/latest). Each is about 285 MB, mostly recorded speech, and runs on Windows 10 and 11.
 
 > **On first launch** Windows may show "Windows protected your PC", because the app is not code signed. Choose **More info**, then **Run anyway**.
 > To check that your file is the original, compare its hash with `SHA256SUMS.txt`.
@@ -31,7 +31,7 @@ Both files are on the [releases page](../../../releases/latest). Each is about 2
 
 | Section | What is in it |
 |---|---|
-| **Path** | 5,725 words in 289 units from A1 to C1. A short test opens the next unit |
+| **Path** | 11,566 words in 585 units from A1 to C1. A short test opens the next unit |
 | **Review** | FSRS-6 spaced repetition and five question types |
 | **Grammar** | 77 lessons explained in Arabic, with audio examples and exercises |
 | **Stories and books** | 60 stories and 20 simplified books. Tap any word for its meaning |

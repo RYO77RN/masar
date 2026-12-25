@@ -16,7 +16,7 @@ export const FUNCTION_WORDS = new Set((
   'eight nine ten much many little less least lot lots oh ok okay mr mrs ms dear said says say get got gets ' +
   "don't doesn't didn't isn't aren't wasn't weren't can't couldn't won't wouldn't shouldn't haven't hasn't hadn't " +
   "i'm i've i'll i'd you're you've you'll it's he's she's we're we've they're they've that's there's let's what's " +
-  'yes no not something nothing anything everything someone anyone everyone nobody somebody'
+  'cannot something nothing anything everything someone anyone everyone nobody somebody ourselves yourselves'
 ).split(/\s+/));
 
 /** قسّم النص إلى كلمات وفواصل مع الحفاظ على الترقيم */

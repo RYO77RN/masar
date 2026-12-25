@@ -1677,7 +1677,7 @@ dependencies = [
 
 [[package]]
 name = "masar"
-version = "1.8.1"
+version = "1.9.0"
 dependencies = [
  "miniz_oxide 0.8.9",
  "serde_json",

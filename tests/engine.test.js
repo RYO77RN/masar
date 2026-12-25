@@ -65,18 +65,37 @@ test('أسئلة الفراغ: معظم الأمثلة تحتوي الكلمة',
   assert.ok(ok / all.length > 0.9, `${ok}/${all.length}`);
   assert.equal(findInSentence('study', 'She studies hard.').form, 'studies');
   assert.equal(findInSentence('stop', 'He stopped.').form, 'stopped');
+  assert.equal(findInSentence('get rid of', 'I got rid of it.').form, 'got rid of');
+  assert.equal(findInSentence('break off', 'They broke off the talks.').form, 'broke off');
 });
 
 test('الاشتقاق: running → run, cities → city', () => {
   assert.ok(lemmaCandidates('running').includes('run'));
   assert.ok(lemmaCandidates('cities').includes('city'));
   assert.equal(lexicon.lookup('Visited')?.w, 'visit');
+  for (const [t, w] of [['saw', 'see'], ['spoke', 'speak'], ['broke', 'break'], ['worn', 'wear'], ['bent', 'bend'], ['faded', 'fade'], ['covered', 'cover']]) assert.equal(lexicon.lookup(t)?.w, w);
   assert.equal(lexicon.lookup('Quokkas')?.w ?? null, null); // ليست في المعجم
   assert.equal(lexicon.lookup('eyes').w, 'eye');
   // الشاذ: took → take, children → child، والمنتظم يفوز عند الالتباس (leaves → leave)
   assert.equal(lexicon.lookup('took').w, 'take');
   assert.equal(lexicon.lookup('children').w, 'child');
   assert.equal(lexicon.lookup('leaves').w, 'leave');
+});
+
+test('كل تصريف يرجع لأصله الصحيح، لا لكلمة تشبهه', () => {
+  const base = (t, near) => lexicon.lookup(t, near)?.w ?? null;
+  for (const [t, w] of Object.entries({
+    cares: 'care', wages: 'wage', toes: 'toe', hoped: 'hope', hopping: 'hop', hated: 'hate', stared: 'stare', robes: 'robe', dying: 'die', lying: 'lie', 'child\'s': 'child', "children's": 'child',
+    happier: 'happy', bigger: 'big', finest: 'fine', possibly: 'possible', happily: 'happy', dramatically: 'dramatic', rose: 'rise', lay: 'lie', thoughts: 'thought', shown: 'show', geese: 'goose', firemen: 'fireman',
+    colors: 'colour', realised: 'realize', theater: 'theatre', gray: 'grey', till: 'until', master: 'master', revolver: 'revolver',
+  })) assert.equal(base(t), w, t);
+  for (const t of ['James', 'Peter', 'sprung', 'mine']) assert.equal(base(t), null, t); // ليست jam ولا pet ولا الربيع ولا المنجم
+  // الجارة تحدد المعنى
+  assert.equal(base('rose', { prev: 'red' }), 'rose');
+  assert.equal(base('mine', { prev: 'the' }), 'mine');
+  assert.equal(base('gave', { next: 'up' }), 'give up');
+  assert.equal(base('dressing', { next: 'gown' }), 'dressing gown');
+  assert.equal(base('stops', { prev: 'bus' }), 'stop');
 });
 
 test('القصص: أسماء الأعلام تُعرف حتى في بداية الجملة', () => {
@@ -89,7 +108,7 @@ test('القصص: أسماء الأعلام تُعرف حتى في بداية ا
 });
 
 test('المعجم الموسّع: كل الأمثلة تحتوي الكلمة، ولا تكرار في الكتابة', () => {
-  assert.ok(lexicon.size >= 5500, `${lexicon.size}`);
+  assert.ok(lexicon.size > 10000, `${lexicon.size}`);
   const spellings = lexicon.all().map((e) => e.w.toLowerCase());
   assert.equal(new Set(spellings).size, spellings.length);
   for (const e of lexicon.all()) assert.ok(findInSentence(e.w, e.ex), `${e.id}: ${e.ex}`);

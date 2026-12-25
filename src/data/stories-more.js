@@ -380,7 +380,7 @@ export const MORE_STORIES = [
       `The agreement was signed two weeks later. Layla never told anyone else what had happened, and she never quite resolved whether she had been right. But she did change one thing. At the start of every assignment since, she has made a point of reminding both parties of a simple fact: she will translate everything they say, exactly as they say it. Most of them, she has noticed, choose their words more carefully as a result.`,
     ],
     glossary: [
-      ['interpreter', 'n', 'مترجم فوري'], ['render', 'v', 'يؤدّي / ينقل (ترجمةً)'], ['faithfully', 'adv', 'بأمانة'], ['delegate', 'n', 'مندوب'],
+      ['interpreter', 'n', 'مترجم فوري'], ['render', 'v', 'يؤدّي / ينقل (ترجمةً)'], ['faithfully', 'adv', 'بأمانة'], ['strip', 'v', 'يجرّد'], ['delegate', 'n', 'مندوب'],
       ['negotiation', 'n', 'مفاوضات'], ['counterpart', 'n', 'النظير'], ['competence', 'n', 'كفاءة'], ['crude', 'adj', 'فظّ'],
       ['deliberate', 'adj', 'متعمَّد'], ['unambiguous', 'adj', 'لا لبس فيه'], ['convey', 'v', 'ينقل (معنى)'], ['betrayal', 'n', 'خيانة'],
       ['venom', 'n', 'سُمّ (هنا: العدائية)'], ['confide', 'v', 'يبوح / يُسِرّ إلى'], ['censor', 'n', 'رقيب'],

@@ -179,7 +179,7 @@ export default [
   ['suspect', 'v', 'يشتبه', 'Police suspect he stole the car.', 'society'],
   ['threat', 'n', 'تهديد', 'Pollution is a threat to wildlife.', 'environment'],
   ['transfer', 'v', 'ينقل / يحوّل', 'I transferred money to my brother.', 'shopping'],
-  ['treat', 'v', 'يعامل / يعالج', 'Treat others as you want them to treat you.', 'people'],
+  ['treat', 'v', 'يعامل / يعالج', 'They treat their guests like family.', 'people'],
   ['vary', 'v', 'يتنوّع / يختلف', 'Prices vary from shop to shop.', 'describing'],
   ['wander', 'v', 'يتجوّل', 'We wandered around the old city.', 'travel'],
   ['access', 'n', 'وصول / إمكانية دخول', 'Do you have internet access?', 'science'],

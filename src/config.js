@@ -3,7 +3,7 @@
 export const APP = {
   name: 'مسار',
   nameEn: 'EnglishPath',
-  version: '1.8.1',
+  version: '1.9.0',
   credit: { text: 'تم توجيه التطبيق بواسطة', name: 'ريـــــــــان', handle: '5nee3a' },
   contact: '', // بريد أو رابط يظهر في «الخصوصية والحقوق» — عبّه قبل النشر
 };

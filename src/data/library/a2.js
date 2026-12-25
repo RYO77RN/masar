@@ -25,7 +25,7 @@ He found the man near the ticket desk. He was sitting on the floor with his head
 "My mother is having an operation tomorrow," he finally said. "This money is for the hospital." He tried to give Abu Fahad some of it, but the driver shook his head.
 "Go to your mother," he said. "Call me when she is well."
 Three weeks later, Abu Fahad's phone rang. "This is my mother's voice," said the man. Then an old woman spoke. She did not talk for long, but Abu Fahad smiled all day.
-@g hurry|n|عجلة; passport|n|جواز سفر; earn|v|يكسب; traffic|n|زحمة السير; terrible|adj|فظيع; operation|n|عملية جراحية; shake|v|يهزّ; hospital|n|مستشفى; usual|adj|معتاد
+@g hurry|n|عجلة; passport|n|جواز سفر; earn|v|يكسب; traffic|n|زحمة السير; terrible|adj|فظيع; operation|n|عملية جراحية; shake|v|يهزّ; hospital|n|مستشفى; usual|adj|معتاد; ring|v|يرنّ
 @q Where did Abu Fahad find the bag? | At the airport | *Under the back seat | In the street
 @q Why did the man need the money? | *For his mother's operation | To buy a car | To pay for a hotel
 @q What did Abu Fahad take from the man? | Half of the money | A new passport | *Nothing
@@ -208,7 +208,7 @@ I stood there like a stone. I looked around. I listened. I went up to a high pla
 I ran home like a frightened animal. I looked behind me every two or three steps. Every tree looked like a man. I did not sleep that night.
 It was strange. For fifteen years, I had wanted to see another person. Now I was afraid because one had been there.
 I made my walls stronger. I hid my goats in three different places. For two years, I did not light a fire in the day, because someone could see the smoke. One footprint had changed my whole life.
-@g goat|n|ماعز; parrot|n|ببغاء; noon|n|الظهر; footprint|n|أثر قدم; frightened|adj|مذعور; hide|v|يخفي; smoke|n|دخان; whole|adj|كامل; strange|adj|غريب
+@g goat|n|ماعز; parrot|n|ببغاء; noon|n|الظهر; footprint|n|أثر قدم; frightened|adj|مذعور; hide|v|يخفي; smoke|n|دخان; whole|adj|كامل; strange|adj|غريب; Robin|n|روبن (اختصار روبنسون)
 @q What could the parrot do? | Find food | *Say Crusoe's name | Make bread
 @q How did he know that it was not his own foot? | *It was bigger | It had no shoe | It was on a hill
 @q What did Crusoe do after he saw the footprint? | He looked for the man to say hello | He left the island | *He made his walls stronger

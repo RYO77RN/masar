@@ -14,6 +14,8 @@ import { addPoints } from './economy.js';
 const byLevel = {};
 const byId = new Map();
 const unitOfWord = new Map();
+// دروس القواعد كلها في الوحدات الأولى من كل مستوى. الوحدات المضافة بعدها كلمات فقط، فلا يتحرك درس من مكانه مهما زادت الكلمات
+const CORE = { A1: 41, A2: 43, B1: 68, B2: 71, C1: 66 };
 for (const level of LEVEL_IDS) {
   byLevel[level] = UNITS[level].map(([title, words], i) => {
     const unit = { id: `${level.toLowerCase()}-${i + 1}`, level, n: i + 1, title, ids: words.split(', '), total: UNITS[level].length };
@@ -21,10 +23,9 @@ for (const level of LEVEL_IDS) {
     for (const id of unit.ids) unitOfWord.set(id, unit);
     return unit;
   });
-  // دروس القواعد موزّعة بالتساوي على وحدات المستوى
   const lessons = GRAMMAR.filter((l) => l.level === level);
   lessons.forEach((l, k) => {
-    const u = byLevel[level][Math.floor(((k + 0.5) * byLevel[level].length) / lessons.length)];
+    const u = byLevel[level][Math.floor(((k + 0.5) * CORE[level]) / lessons.length)];
     (u.lessons ||= []).push(l.id);
   });
 }
@@ -35,6 +36,8 @@ export const unitOf = (wordId) => unitOfWord.get(wordId) || null;
 export const nextUnit = (u) => byLevel[u.level][u.n] || null;
 export const unitWords = (u) => u.ids.map((id) => lexicon.get(id)).filter(Boolean);
 export const partOf = (u) => Math.ceil(u.n / PATH.part);
+/** كلمات الوحدات الأولى من المستوى، وهي الأكثر استخداماً. منها أسئلة تحديد المستوى، فلا تتغيّر صعوبته إذا زادت الكلمات */
+export const coreWords = (level) => byLevel[level].slice(0, CORE[level]).flatMap(unitWords);
 
 /** أعلى مستوى انفتح للمتعلّم: مستواه الحالي، أو أعلى إذا رجع لمستوى أسهل */
 export function reachedLevel(state) {

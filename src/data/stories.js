@@ -126,7 +126,7 @@ const BASE_STORIES = [
     glossary: [
       ['lighthouse', 'n', 'منارة'], ['rocky', 'adj', 'صخري'], ['storm', 'n', 'عاصفة'], ['scream', 'v', 'يصرخ'],
       ['wave', 'n', 'موجة'], ['crash', 'v', 'يرتطم'], ['fever', 'n', 'حُمّى'], ['whisper', 'v', 'يهمس'],
-      ['torch', 'n', 'مصباح يدوي'], ['beam', 'n', 'شعاع'], ['anyway', 'adv', 'على أي حال'],
+      ['torch', 'n', 'مصباح يدوي'], ['beam', 'n', 'شعاع'], ['anyway', 'adv', 'على أي حال'], ['lit', 'v', 'أشعل'],
     ],
     questions: [
       { q: 'Why couldn\'t Nadia\'s father light the lamp?', options: ['He was away', 'He was ill', 'The lamp was broken'], answer: 1 },

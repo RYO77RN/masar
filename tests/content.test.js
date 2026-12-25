@@ -17,8 +17,8 @@ import { createInitialState } from '../src/core/schema.js';
 lexicon.init([]);
 const AR = /[\u0600-\u06ff]/;
 
-test('المعجم: أكثر من 5500 كلمة، كل واحدة بمعنى عربي ومثال ونوع وموضوع معروف', () => {
-  assert.ok(lexicon.size > 5500, `${lexicon.size}`);
+test('المعجم: أكثر من 10,000 كلمة، كل واحدة بمعنى عربي ومثال ونوع وموضوع معروف', () => {
+  assert.ok(lexicon.size > 10000, `${lexicon.size}`);
   for (const e of lexicon.all()) {
     assert.ok(AR.test(e.ar), `معنى: ${e.id}`);
     assert.ok(e.ex && !AR.test(e.ex), `مثال: ${e.id}`);

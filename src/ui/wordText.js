@@ -2,11 +2,13 @@
 import { h, en, replace } from '../core/dom.js';
 import { getState, update } from '../core/store.js';
 import { lexicon, makeId, lemmaCandidates, POS_LABELS } from '../data/lexicon.js';
-import { tokenize, isKnown, properNames } from '../engine/reading.js';
+import { FUNCTION_WORDS, tokenize, isKnown, properNames } from '../engine/reading.js';
 import { queueWord } from '../engine/session.js';
 import { speech } from '../services/speech.js';
 import { icon } from './icons.js';
 import { levelBadge, chip, speakButton, toast } from './components.js';
+
+const COMMON = 'كلمة شائعة أو اسم علم، لا تحتاج حفظاً خاصاً.';
 
 function sentenceAround(paragraph, index) {
   const start = Math.max(...['.', '!', '?', '\n'].map((c) => paragraph.lastIndexOf(c, index - 1))) + 1;
@@ -29,7 +31,7 @@ export function learnWord(state, { id, g = null, ex = '', level }) {
  * text = { text: [فقرات], glossary: [[w, pos, ar, say?]], level }. say = كيف تُنطق (اختصار مثل idk)
  * missing = ما يُكتب لكلمة ما لها معنى عندنا
  */
-export function wordText(ctx, text, { missing = 'كلمة شائعة أو اسم علم، لا تحتاج حفظاً خاصاً.', onAdd } = {}) {
+export function wordText(ctx, text, { missing = COMMON, onAdd } = {}) {
   const s = getState();
   const gloss = new Map(text.glossary.map(([w, pos, ar, say]) => [w.toLowerCase(), { w, pos, ar, say }]));
   const pop = h('div', { class: 'word-pop', hidden: true });
@@ -47,7 +49,10 @@ export function wordText(ctx, text, { missing = 'كلمة شائعة أو اسم
     const low = token.toLowerCase();
     // معجم النص أولاً (لأنه يعطي المعنى المقصود في هذا السياق)، ثم المعجم العام
     const g = lemmaCandidates(low).map((c) => gloss.get(c)).find(Boolean);
-    const e = g ? null : lexicon.lookup(low);
+    const e = g ? null : lexicon.lookup(low, {
+      prev: /([a-z']+) $/i.exec(para.slice(0, index))?.[1].toLowerCase(),
+      next: /^ ([a-z']+)/i.exec(para.slice(index + token.length))?.[1].toLowerCase(),
+    });
     const word = g?.w || e?.w || token;
     const meaning = g?.ar || e?.ar;
     const pos = g?.pos || e?.pos;
@@ -68,7 +73,7 @@ export function wordText(ctx, text, { missing = 'كلمة شائعة أو اسم
     replace(pop,
       h('button', { class: 'icon-btn pop-close', 'aria-label': 'إغلاق', onClick: closePop }, icon('x', 16)),
       h('div', { class: 'row gap-sm' }, en(word, 'pop-word'), speakButton(g?.say || word, { pos }), id && lexicon.get(id) ? levelBadge(lexicon.get(id).level) : null, pos ? chip(POS_LABELS[pos] || pos) : null),
-      meaning ? h('div', { class: 'pop-meaning' }, meaning) : h('div', { class: 'muted small' }, missing),
+      meaning ? h('div', { class: 'pop-meaning' }, meaning) : h('div', { class: 'muted small' }, FUNCTION_WORDS.has(low) ? COMMON : missing),
       addBtn);
     pop.hidden = false;
   };
