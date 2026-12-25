@@ -1,21 +1,77 @@
 <div dir="rtl">
 
-<p><img src="docs/images/banner.png" alt="لوحة طريق خضراء: مسار، تعلّم الإنجليزية من A1 إلى C1 بالعربي، وعدد كلمات كل مستوى" width="100%"></p>
+<p>
+  <picture>
+    <source media="(max-width: 640px)" srcset="docs/images/hero-ar-phone.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/hero-ar-still.webp">
+    <img src="docs/images/hero-ar.webp" alt="طريق ليلي من قلعة طينية إلى برج الساعة في لندن، ولوحاته هي المستويات من A1 إلى C1. تعلّم الإنجليزية من A1 إلى C1 بالعربي، مجاني، بدون حساب ولا إعلانات" width="100%">
+  </picture>
+</p>
+
+<p align="center"><a href="../../releases/latest"><img src="docs/images/download-ar.png" alt="تحميل لويندوز" width="280"></a></p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>تحميل لويندوز</b></a>
-  &nbsp;·&nbsp; <a href="#المزايا">المزايا</a>
+  <a href="#المزايا">المزايا</a>
+  &nbsp;·&nbsp; <a href="#التحميل">التحميل</a>
   &nbsp;·&nbsp; <a href="#الخصوصية">الخصوصية</a>
-  &nbsp;·&nbsp; <a href="#للمطورين">للمطورين</a>
   &nbsp;·&nbsp; <a href="docs/README.en.md">English</a>
 </p>
 
-تطبيق مجاني ومفتوح المصدر لتعلّم الإنجليزية بالعربي. أغلبه يعمل بدون إنترنت، وتقدّمك محفوظ على جهازك.
+تتعلّم كلمات اليوم، ومسار يرجّع لك كل كلمة قبل ما تنساها. أغلبه يعمل بدون إنترنت، وتقدّمك محفوظ على جهازك.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
-  <img src="docs/images/home-light.png" alt="الصفحة الرئيسية: جلسة اليوم، ولوحة الوحدات القادمة، والتقدّم في المستويات" width="100%">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.png">
+    <img src="docs/images/home-light.png" alt="الصفحة الرئيسية: جلسة اليوم، ولوحة الوحدات القادمة، والتقدّم في المستويات" width="100%">
+  </picture>
+</p>
+
+## المزايا
+
+<table>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/images/path-dark.png">
+        <img src="docs/images/path-light.png" alt="صفحة المسار: الوحدة الحالية والوحدات المكتملة">
+      </picture>
+      <p align="center"><b>المسار</b><br>11,566 كلمة في 585 وحدة، وكل وحدة تفتح التي بعدها</p>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/images/review-dark.png">
+        <img src="docs/images/review-light.png" alt="سؤال مراجعة: معنى كلمة إنجليزية مع أربعة خيارات">
+      </picture>
+      <p align="center"><b>المراجعة</b><br>مواعيدها حسب ذاكرتك، بخمسة أنواع من الأسئلة</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/images/story-dark.png">
+        <img src="docs/images/story-light.png" alt="قصة قصيرة مع بطاقة معنى الكلمة">
+      </picture>
+      <p align="center"><b>القصص والكتب</b><br>اضغط أي كلمة لترى معناها</p>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/images/report-dark.png">
+        <img src="docs/images/report-light.png" alt="تقرير التقدّم: الأرقام والنصائح">
+      </picture>
+      <p align="center"><b>التقارير</b><br>أين تضعف، وماذا تفعل</p>
+    </td>
+  </tr>
+</table>
+
+<p><img src="docs/images/signs-ar.webp" alt="أربع لوحات على الطريق: 77 درساً في القواعد، 60 قصة، 22 كتاباً مسموعاً، 10 محادثات" width="100%"></p>
+
+ومعها 20 كتاباً مبسّطاً، و12 برنامجاً صوتياً، ولقطات قصيرة من ألعاب مشهورة، ومكالمة صوتية مع Gemini بمفتاحك. وداخل التطبيق أكثر من 26 ألف تسجيل بصوت طبيعي.
+
+ستة أشكال للواجهة، تفتحها بنقاط المذاكرة:
+
+<p><img src="docs/images/looks.png" alt="أشكال الواجهة الستة: لوحة الطريق، دفتر المدرسة، السبورة، ليل البر، كرتون، لعبة قديمة" width="100%"></p>
+
+شرح كل قسم في [دليل الاستخدام](docs/USAGE.md).
 
 ## التحميل
 
@@ -29,60 +85,6 @@
 > **عند أول فتح** قد تظهر رسالة «Windows protected your PC»، لأن التطبيق غير موقّع رقمياً. اضغط **More info** ثم **Run anyway**.
 > وللتأكد أن ملفك أصلي، قارن بصمته بالمكتوب في `SHA256SUMS.txt`.
 
-## المزايا
-
-| القسم | ما فيه |
-|---|---|
-| **المسار** | 11,566 كلمة في 585 وحدة من A1 إلى C1، وكل وحدة تفتح ما بعدها بعد اختبار قصير |
-| **المراجعة** | مواعيد حسب ذاكرتك بخوارزمية FSRS-6، وخمسة أنواع من الأسئلة |
-| **القواعد** | 77 درساً مشروحاً بالعربي، مع أمثلة تسمعها وتمارين |
-| **القصص والكتب** | 60 قصة و20 كتاباً مبسّطاً، واضغط أي كلمة لترى معناها |
-| **الاستماع** | 12 برنامجاً صوتياً و22 كتاباً مسموعاً، ولقطات قصيرة من ألعاب مشهورة |
-| **المحادثة** | 10 محادثات جاهزة، ومكالمة صوتية مع Gemini بمفتاحك |
-| **التقارير** | نصائح من إجاباتك، والتقرير التالي يخبرك هل تحسّنت |
-| **الصوت** | أكثر من 26 ألف تسجيل بصوت طبيعي داخل التطبيق |
-
-<table>
-  <tr>
-    <td width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/images/path-dark.png">
-        <img src="docs/images/path-light.png" alt="صفحة المسار: الوحدة الحالية والوحدات المكتملة">
-      </picture>
-      <p align="center">المسار: وحدة بعد وحدة</p>
-    </td>
-    <td width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/images/review-dark.png">
-        <img src="docs/images/review-light.png" alt="سؤال مراجعة: معنى كلمة إنجليزية مع أربعة خيارات">
-      </picture>
-      <p align="center">المراجعة: سؤال على كل كلمة حان وقتها</p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/images/story-dark.png">
-        <img src="docs/images/story-light.png" alt="قصة قصيرة مع بطاقة معنى الكلمة">
-      </picture>
-      <p align="center">القصص: معنى أي كلمة بضغطة</p>
-    </td>
-    <td width="50%">
-      <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/images/report-dark.png">
-        <img src="docs/images/report-light.png" alt="تقرير التقدّم: الأرقام والنصائح">
-      </picture>
-      <p align="center">التقرير: أين تضعف وماذا تفعل</p>
-    </td>
-  </tr>
-</table>
-
-ستة أشكال للواجهة، تفتحها بنقاط المذاكرة:
-
-<img src="docs/images/looks.png" alt="أشكال الواجهة الستة: لوحة الطريق، دفتر المدرسة، السبورة، ليل البر، كرتون، لعبة قديمة" width="100%">
-
-شرح كل قسم في [دليل الاستخدام](docs/USAGE.md).
-
 ## الخصوصية
 
 لا حساب، ولا إعلانات، ولا تتبّع. لا يخرج شيء من جهازك إلا إذا استخدمت:
@@ -94,7 +96,7 @@
 
 ## للمطورين
 
-الواجهة JavaScript بدون إطار عمل وبدون خطوة بناء، وتطبيق ويندوز مبني بلغة Rust مع Tauri. تحتاج Node.js 22 أو أحدث، ولا توجد مكتبات تثبّتها.
+الواجهة JavaScript بدون إطار عمل وبدون خطوة بناء، وتطبيق ويندوز مبني بلغة Rust مع Tauri. مواعيد المراجعة بخوارزمية FSRS‑6. تحتاج Node.js 22 أو أحدث، ولا توجد مكتبات تثبّتها.
 
 تشغيل الموقع على جهازك:
 

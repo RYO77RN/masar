@@ -1,19 +1,73 @@
-<p><img src="images/banner.png" alt="Green road sign: Masar, English from A1 to C1 for Arabic speakers, with the number of words in each level" width="100%"></p>
+<p>
+  <picture>
+    <source media="(max-width: 640px)" srcset="images/hero-en-phone.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="images/hero-en-still.webp">
+    <img src="images/hero-en.webp" alt="A road at night from a mud-brick castle to the London clock tower. Its signs are the levels from A1 to C1. Learn English from A1 to C1, in Arabic. Free, no account, no ads" width="100%">
+  </picture>
+</p>
+
+<p align="center"><a href="../../../releases/latest"><img src="images/download-en.png" alt="Download for Windows" width="330"></a></p>
 
 <p align="center">
-  <a href="../../../releases/latest"><b>Download for Windows</b></a>
-  &nbsp;·&nbsp; <a href="#features">Features</a>
+  <a href="#features">Features</a>
+  &nbsp;·&nbsp; <a href="#download">Download</a>
   &nbsp;·&nbsp; <a href="#privacy">Privacy</a>
-  &nbsp;·&nbsp; <a href="#for-developers">For developers</a>
   &nbsp;·&nbsp; <a href="../README.md">العربية</a>
 </p>
 
-Masar (مسار, "path") is a free, open source app that teaches English to Arabic speakers. Most of it works offline, and progress stays on the device.
+Masar (مسار, "path") teaches English to Arabic speakers. You learn today's words, and Masar brings each one back before you forget it. Most of it works offline, and progress stays on the device.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
-  <img src="images/home-light.png" alt="Home page: today's session, a road sign with the next units, and progress by level" width="100%">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/home-dark.png">
+    <img src="images/home-light.png" alt="Home page: today's session, a road sign with the next units, and progress by level" width="100%">
+  </picture>
+</p>
+
+## Features
+
+<table>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="images/path-dark.png">
+        <img src="images/path-light.png" alt="Path page: the current unit and the finished ones">
+      </picture>
+      <p align="center"><b>Path</b><br>11,566 words in 585 units, and each unit opens the next</p>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="images/review-dark.png">
+        <img src="images/review-light.png" alt="Review question: the meaning of an English word with four choices">
+      </picture>
+      <p align="center"><b>Review</b><br>Timed to your memory, with five question types</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="images/story-dark.png">
+        <img src="images/story-light.png" alt="A short story with a word meaning card">
+      </picture>
+      <p align="center"><b>Stories and books</b><br>Tap any word for its meaning</p>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="images/report-dark.png">
+        <img src="images/report-light.png" alt="Progress report: numbers and advice">
+      </picture>
+      <p align="center"><b>Reports</b><br>Where you are weak, and what to do</p>
+    </td>
+  </tr>
+</table>
+
+<p><img src="images/signs-en.webp" alt="Four road signs: 77 grammar lessons, 60 stories, 22 audiobooks, 10 dialogues" width="100%"></p>
+
+There are also 20 simplified books, 12 audio programs, short clips from well-known games, and a live voice call with Gemini using your own key. More than 26,000 natural-sounding recordings are built in.
+
+Six looks for the interface, unlocked with study points:
+
+<p><img src="images/looks.png" alt="The six looks: road sign, school notebook, blackboard, desert night, cartoon, retro game" width="100%"></p>
 
 ## Download
 
@@ -27,21 +81,6 @@ Both files are on the [releases page](../../../releases/latest). Each is about 2
 > **On first launch** Windows may show "Windows protected your PC", because the app is not code signed. Choose **More info**, then **Run anyway**.
 > To check that your file is the original, compare its hash with `SHA256SUMS.txt`.
 
-## Features
-
-| Section | What is in it |
-|---|---|
-| **Path** | 11,566 words in 585 units from A1 to C1. A short test opens the next unit |
-| **Review** | FSRS-6 spaced repetition and five question types |
-| **Grammar** | 77 lessons explained in Arabic, with audio examples and exercises |
-| **Stories and books** | 60 stories and 20 simplified books. Tap any word for its meaning |
-| **Listening** | 12 audio programs, 22 audiobooks, and short clips from well-known games |
-| **Conversation** | 10 guided dialogues, and a live voice call with Gemini using your own key |
-| **Reports** | Advice based on your answers, and the next report says whether it helped |
-| **Voice** | More than 15,000 natural-sounding recordings built in |
-
-Screenshots of each section are in the [Arabic README](../README.md#المزايا).
-
 ## Privacy
 
 No account, no ads, no tracking. Nothing leaves the device unless you use:
@@ -53,7 +92,7 @@ No account, no ads, no tracking. Nothing leaves the device unless you use:
 
 ## For developers
 
-The interface is plain JavaScript with no framework and no build step. The Windows app is built in Rust with Tauri. You need Node.js 22 or later, and there are no packages to install.
+The interface is plain JavaScript with no framework and no build step. The Windows app is built in Rust with Tauri. Reviews are scheduled with FSRS‑6. You need Node.js 22 or later, and there are no packages to install.
 
 Run the site locally:
 
