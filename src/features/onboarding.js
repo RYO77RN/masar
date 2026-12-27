@@ -44,7 +44,7 @@ export default {
     function stepWelcome() {
       const input = h('input', { class: 'input', value: draft.name, autocomplete: 'off', onInput: (e) => { draft.name = e.target.value.trim(); }, onKeydown: (e) => { if (e.key === 'Enter') go(1); } });
       return h('div', { class: 'ob-body' },
-        h('div', { class: 'row gap-sm' }, h('span', { class: 'brand-mark' }, icon('road', 18)), h('strong', null, APP.name)),
+        h('img', { class: 'brand-mark big', src: 'assets/icons/icon-180.png', width: 72, height: 72, alt: '' }),
         h('h1', null, 'إنجليزي من A1 إلى C1، مشروح بالعربي'),
         h('p', { class: 'lead' }, 'تتعلّم كلمات اليوم، ومسار يرجّع لك كل كلمة قبل ما تنساها'),
         h('ul', { class: 'ob-features' },

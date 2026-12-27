@@ -26,7 +26,7 @@ tools/
   server.ps1          خادم احتياطي بـ PowerShell إذا لم يكن Node مثبّتاً
   install-shortcut.ps1  يصنع الاختصار بأيقونة assets/icon.ico
   path/               ترتيب الوحدات: plan.mjs الخطة اليدوية، و build-units.mjs يبني data/units.js
-  make-icons.ps1      يرسم أيقونات PNG/ICO من تصميم assets/icon.svg
+  make-icons.py       يصنع أيقونات PNG/ICO من صورة الشعار docs/images/logo
 assets/css/app.css    نظام التصميم: فاتح/داكن، RTL، جوال، طباعة. و skins.css ألوان الأشكال ورسوماتها
 assets/intro/         فيديو مقدمة التشغيل: نسخة عريضة ونسخة طولية للجوال
 src/

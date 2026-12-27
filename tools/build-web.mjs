@@ -43,7 +43,7 @@ await writeFile(path.join(WEB, '404.html'), `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>الصفحة مو موجودة | مسار</title>
-  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icons/icon-32.png" type="image/png">
   <link rel="stylesheet" href="/assets/css/fonts.css">
   <style>
     body { font: 400 18px/1.7 'Masar Ar', system-ui, sans-serif; margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: start; padding: 24px; }

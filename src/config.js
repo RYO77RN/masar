@@ -3,7 +3,7 @@
 export const APP = {
   name: 'مسار',
   nameEn: 'EnglishPath',
-  version: '1.9.3',
+  version: '1.9.4',
   credit: { text: 'تم توجيه التطبيق بواسطة', name: 'ريـــــــــان', handle: '5nee3a' },
   channel: { text: 'ادعموا القناة من هنا', url: 'https://www.youtube.com/@5nee3a' },
   // «بلّغ عن مشكلة»: صفحة القناة، وفيها زر «تواصل معي»

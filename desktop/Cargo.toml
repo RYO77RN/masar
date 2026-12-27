@@ -1,6 +1,6 @@
 [package]
 name = "masar"
-version = "1.9.3"
+version = "1.9.4"
 description = "مسار: تعلّم الإنجليزية من A1 إلى C1 بالعربي"
 edition = "2021"
 rust-version = "1.92"

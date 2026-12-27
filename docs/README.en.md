@@ -1,3 +1,5 @@
+<p align="center"><img src="../assets/icons/icon-512.png" alt="Masar logo: the Arabic letter meem as a road with a red car on it" width="128"></p>
+
 <p>
   <picture>
     <source media="(max-width: 640px)" srcset="images/hero-en-phone.webp">
@@ -75,8 +77,8 @@ Six looks for the interface, unlocked with study points:
 
 | Version | File | Difference |
 |---|---|---|
-| **Installer** | `Masar-Setup-1.9.3.exe` | Installs Masar and adds a desktop shortcut, no administrator rights needed |
-| **Portable** | `Masar-Portable-1.9.3.exe` | One file that opens without installing |
+| **Installer** | `Masar-Setup-1.9.4.exe` | Installs Masar and adds a desktop shortcut, no administrator rights needed |
+| **Portable** | `Masar-Portable-1.9.4.exe` | One file that opens without installing |
 
 Both files are on the [releases page](../../../releases/latest). Each is about 290 MB, mostly recorded speech, and runs on Windows 10 and 11.
 
@@ -92,6 +94,10 @@ No account, no tracking. Nothing leaves the device unless you use:
 - Windows app: it asks GitHub for the latest version number once a day. You can turn this off in the settings.
 - Game clips: they play directly from YouTube.
 - Speech recognition: some browsers, such as Chrome, send audio to their own server.
+
+## Want to contribute?
+
+Email [ryo77rn@gmail.com](mailto:ryo77rn@gmail.com) and tell me what you would like to add.
 
 ## For developers
 

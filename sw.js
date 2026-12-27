@@ -1,9 +1,9 @@
 // عامل الخدمة (Service Worker): يخلّي مسار يفتح حتى لو الخادم مطفي أو ما في إنترنت.
 // الاستراتيجية: الشبكة أولاً للملفات المحلية (فتصلك آخر نسخة دائماً)، والنسخة المحفوظة عند الانقطاع.
-const CACHE = 'masar-app-v16';
+const CACHE = 'masar-app-v17';
 const VOICE = 'masar-voice-1';   // تسجيلات النطق، اسم كل ملف فيه بصمته فلا يتغيّر محتواه
 const ENGINE = 'masar-engine-1'; // الصوت الطبيعي، يديره services/natural.js
-const CORE = ['./', './index.html', './manifest.webmanifest', './assets/css/app.css', './assets/css/fonts.css', './assets/css/skins.css', './src/look-early.js', './src/intro.js', './assets/icon.svg', './assets/icons/icon-192.png',
+const CORE = ['./', './index.html', './manifest.webmanifest', './assets/css/app.css', './assets/css/fonts.css', './assets/css/skins.css', './src/look-early.js', './src/intro.js', './assets/icons/icon-32.png', './assets/icons/icon-180.png', './assets/icons/icon-192.png',
   ...['plex-ar', 'plex-latin', 'overpass'].flatMap((f) => [400, 500, 600].map((w) => `./assets/fonts/${f}-${w}.woff2`)),
   ...['marhey-var', 'lemonada-var', 'kufam-var', 'messiri-700'].map((f) => `./assets/fonts/${f}.woff2`)];
 

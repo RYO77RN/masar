@@ -19,7 +19,7 @@ export function deliver(report) {
   try {
     const n = new Notification(`مسار، ${report.title}`, {
       body: report.summary,
-      icon: 'assets/icon.svg',
+      icon: 'assets/icons/icon-192.png',
       tag: report.id,
       dir: 'rtl',
       lang: 'ar',

@@ -105,7 +105,6 @@
 :root[data-skin="toon"] .nav-item.active .icon { color: var(--action-ink); }
 :root[data-skin="toon"] .icon svg { stroke-width: 2.25; }
 :root[data-skin="toon"] .brand-mark { border: 2.5px solid var(--line-2); }
-:root[data-skin="toon"] .brand-mark::after { display: none; }
 :root[data-skin="toon"] .road-sign { border: 2.5px solid var(--line-2); box-shadow: 0 5px 0 var(--line-2); }
 /* الزر يغوص مكان ظله عند الضغط */
 :root[data-skin="toon"] .btn { border-color: var(--line-2); box-shadow: 0 4px 0 var(--line-2); margin-bottom: 4px; }

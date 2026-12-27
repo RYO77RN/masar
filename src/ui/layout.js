@@ -30,7 +30,7 @@ export function createShell(features) {
 
   const sidebar = h('nav', { class: 'sidebar', 'aria-label': 'التنقل' },
     h('a', { class: 'brand', href: '#/' },
-      h('span', { class: 'brand-mark' }, icon('road', 18)),
+      h('img', { class: 'brand-mark', src: 'assets/icons/icon-180.png', width: 36, height: 36, alt: '' }),
       h('span', { class: 'brand-text' }, h('strong', null, APP.name), h('small', { class: 'en', dir: 'ltr' }, APP.nameEn))),
     h('div', { class: 'nav-list' }, items.map((f, i) => [
       f.nav.order >= 5 && items[i - 1]?.nav.order < 5 ? h('div', { class: 'nav-group' }, 'استخدم ما تعلّمته') : null,
@@ -40,7 +40,7 @@ export function createShell(features) {
 
   topStats = h('div', { class: 'top-stats' });
   const topbar = h('header', { class: 'topbar' },
-    h('a', { class: 'brand brand-mobile', href: '#/' }, h('span', { class: 'brand-mark' }, icon('road', 18)), h('strong', null, APP.name)),
+    h('a', { class: 'brand brand-mobile', href: '#/' }, h('img', { class: 'brand-mark', src: 'assets/icons/icon-180.png', width: 36, height: 36, alt: '' }), h('strong', null, APP.name)),
     h('div', { class: 'top-spacer' }),
     topStats);
 

@@ -144,10 +144,9 @@ kbd { font-family: var(--font-en); font-size: 12px; line-height: 16px; border: 1
   border-radius: 12px; pointer-events: none;
 }
 .brand-mark {
-  position: relative; width: 32px; height: 32px; border-radius: 8px; flex: none;
-  display: grid; place-items: center; background: var(--sign); color: var(--sign-ink);
+  width: 36px; height: 36px; border-radius: 9px; flex: none; display: block;
 }
-.brand-mark::after { content: ""; position: absolute; inset: 3px; border: 1px solid var(--sign-line); border-radius: 5px; }
+.brand-mark.big { width: 72px; height: 72px; border-radius: 17px; }
 
 /* رقم المستوى مثل رقم المخرج: محايد، وأخضر لمستواك فقط */
 .level-badge {
