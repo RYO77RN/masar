@@ -20,6 +20,8 @@ import { dailyTip, claimDailyTip } from './tips.js';
 import { listenToday } from './podcasts.js';
 import { nextLesson } from './grammar.js';
 import { tripScene } from '../ui/trip.js';
+import { homeScreenNotice } from '../ui/homeScreen.js';
+import { updateNotice } from '../ui/updateNotice.js';
 
 /** لوحة الطريق: وحدتك الآن، ثم الوحدات القادمة والمستوى التالي، وكم كلمة تفصلك عن كل واحدة */
 function roadSign(s) {
@@ -152,7 +154,7 @@ export default {
       h('a', { href: `#/reports/${last.id}`, class: 'report-link' }, h('strong', null, last.title), h('p', { class: 'muted small' }, last.summary))) : null;
 
     return h('div', { class: 'page dashboard' },
-      trip, hero, stats,
+      updateNotice(ctx), trip, hero, homeScreenNotice({ snooze: true, onChange: ctx.refresh }), stats,
       h('div', { class: 'grid-2' }, h('div', { class: 'stack' }, coach, practice), h('div', { class: 'stack' }, levels, tipCard, report)));
   },
 };

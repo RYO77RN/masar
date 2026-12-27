@@ -14,6 +14,8 @@ import { initPWA } from './services/pwa.js';
 import { initVoiceNotice } from './ui/voiceNotice.js';
 import { initLook } from './services/look.js';
 import { initTap } from './services/tap.js';
+import { checkUpdate } from './services/updates.js';
+import { openReport } from './ui/report.js';
 
 let cleanups = [];
 const runCleanups = () => { cleanups.forEach((fn) => { try { fn(); } catch (e) { console.error(e); } }); cleanups = []; };
@@ -48,7 +50,8 @@ function onRoute(feature, params, path) {
       mount(getViewEl(), feature.render(ctx));
     } catch (err) {
       console.error(err);
-      mount(getViewEl(), h('div', { class: 'card error' }, h('h3', null, 'حدث خطأ في هذه الصفحة'), h('pre', { dir: 'ltr' }, String(err?.stack || err))));
+      mount(getViewEl(), h('div', { class: 'card error' }, h('h3', null, 'حدث خطأ في هذه الصفحة'), h('pre', { dir: 'ltr' }, String(err?.stack || err)),
+        h('button', { class: 'btn btn-ghost', type: 'button', onClick: () => openReport(err) }, 'بلّغ عن مشكلة')));
     }
   };
   setChrome(feature.chrome !== false, feature.session);
@@ -70,8 +73,9 @@ async function boot() {
   startRouter(onRoute);
   intro.ready();
   if (getState().profile.onboarded) housekeeping(intro.done);
+  intro.done.then(() => checkUpdate());
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && getState().profile.onboarded) housekeeping();
+    if (document.visibilityState === 'visible' && getState().profile.onboarded) { housekeeping(); checkUpdate(); }
   });
 }
 

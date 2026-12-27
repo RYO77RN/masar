@@ -20,7 +20,7 @@ export function questionView(q, { onAnswer }) {
   } else if (q.type === 'listen') {
     prompt = [h('div', { class: 'q-label' }, 'استمع واختر المعنى'),
       h('button', { class: 'listen-btn', onClick: say, 'aria-label': 'تشغيل الصوت' }, icon('speaker', 32)),
-      h('div', { class: 'muted small' }, 'اضغط مسافة (Space) لإعادة الاستماع')];
+      h('div', { class: 'muted small keys-only' }, 'اضغط مسافة (Space) لإعادة الاستماع')];
     setTimeout(say, 250);
   } else if (q.type === 'cloze') {
     prompt = [h('div', { class: 'q-label' }, 'أكمل الجملة'),

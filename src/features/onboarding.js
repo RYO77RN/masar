@@ -10,6 +10,7 @@ import { placementQuiz, placementNote } from '../ui/quiz.js';
 import { setLevel } from '../engine/path.js';
 import { navigate } from '../core/router.js';
 import { APP } from '../config.js';
+import { homeScreenNotice } from '../ui/homeScreen.js';
 import { receiveProgress, undoNotice } from '../ui/progressFile.js';
 
 export default {
@@ -50,6 +51,7 @@ export default {
           h('li', null, icon('list', 18), `${lexicon.size.toLocaleString('en')} كلمة و${GRAMMAR.length} درس قواعد محفوظة داخل التطبيق`),
           h('li', null, icon('headphones', 18), 'بودكاست وقصص ومحادثات على مستواك'),
           h('li', null, icon('shield', 18), 'بدون حساب، وتقدّمك يبقى على جهازك')),
+        homeScreenNotice(),
         h('label', { class: 'field' }, h('span', null, 'اسمك (اختياري)'), input),
         h('button', { class: 'btn btn-primary btn-lg', onClick: () => go(1) }, 'ابدأ'),
         undoNotice(),

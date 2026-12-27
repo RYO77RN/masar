@@ -3,9 +3,13 @@
 export const APP = {
   name: 'مسار',
   nameEn: 'EnglishPath',
-  version: '1.9.2',
+  version: '1.9.3',
   credit: { text: 'تم توجيه التطبيق بواسطة', name: 'ريـــــــــان', handle: '5nee3a' },
   channel: { text: 'ادعموا القناة من هنا', url: 'https://www.youtube.com/@5nee3a' },
+  // «بلّغ عن مشكلة»: صفحة القناة، وفيها زر «تواصل معي»
+  report: 'https://5nee3a.vercel.app',
+  // تنبيه النسخة الجديدة في ويندوز (services/updates.js): آخر إصدار منشور في هذا المستودع
+  repo: 'RYO77RN/masar',
   contact: '', // بريد أو رابط يظهر في «الخصوصية والحقوق» — عبّه قبل النشر
 };
 

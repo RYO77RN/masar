@@ -252,7 +252,7 @@ export default [
   ['variety', 'n', 'تنوّع', 'The shop sells a wide variety of food.', 'describing'],
   ['victim', 'n', 'ضحية', 'The victims of the flood need help.', 'society'],
   ['wealth', 'n', 'ثروة', 'Health is more important than wealth.', 'shopping'],
-  ['youth', 'n', 'الشباب / الشبوبية', 'He spent his youth in Cairo.', 'people'],
+  ['youth', 'n', 'الشباب / مرحلة الشباب', 'He spent his youth in Cairo.', 'people'],
   ['academic', 'adj', 'أكاديمي / دراسي', 'The academic year starts in September.', 'school'],
   ['acceptable', 'adj', 'مقبول', 'This behaviour is not acceptable.', 'describing'],
   ['advanced', 'adj', 'متقدّم', 'She is in the advanced class.', 'school'],

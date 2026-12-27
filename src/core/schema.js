@@ -22,6 +22,7 @@ export function createInitialState() {
       // المحادثة الصوتية: طريقة السماع (auto | browser | gemini | text) ونطق الردود والوضع بدون لمس
       voice: { input: 'auto', autoSpeak: true, handsFree: false, hideText: false },
       // شكل الواجهة، ووضعه (auto | light | dark)، ومقدمة التشغيل، وصوت النقر (sound: auto = يتبع الشكل)
+      updates: true,                   // تطبيق ويندوز: نبّهني إذا نزلت نسخة جديدة
       look: { skin: 'road', mode: 'auto', intro: true, tap: { on: true, volume: 0.5, sound: 'auto' } },
     },
     // بطاقات المفردات: المفتاح = معرف الكلمة "word|pos"
@@ -63,7 +64,11 @@ export function createInitialState() {
     listening: { total: 0, days: {}, recent: [], pos: {}, heard: {} },        // البودكاست: ثوانٍ الاستماع يومياً وآخر الحلقات
     gameLines: {},        // جمل ألعاب: { [عالم أو mix]: { best, done, perfect, at } }
     custom: { words: [] },// كلمات مستوردة أو مضافة من القصص
-    meta: { lastWeeklyReport: null, alerts: {}, lastOpen: null, lastStudyDay: null, reportedLevels: [] },
+    meta: {
+      lastWeeklyReport: null, alerts: {}, lastOpen: null, lastStudyDay: null, reportedLevels: [],
+      homeHintUntil: 0,                                          // «ضيف مسار للشاشة الرئيسية» مخفي لين هذا الوقت
+      update: { at: 0, version: null, url: null, hidden: null }, // آخر فحص لنسخة جديدة، والنسخة اللي أخفى تنبيهها
+    },
   };
 }
 

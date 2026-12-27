@@ -8,6 +8,8 @@
 
 <p align="center"><a href="../../../releases/latest"><img src="images/download-en.png" alt="Download for Windows" width="330"></a></p>
 
+<p align="center">Or open it in the browser, on a phone or a computer: <a href="https://masar-go.pages.dev">masar-go.pages.dev</a></p>
+
 <p align="center">
   <a href="#features">Features</a>
   &nbsp;·&nbsp; <a href="#download">Download</a>
@@ -73,8 +75,8 @@ Six looks for the interface, unlocked with study points:
 
 | Version | File | Difference |
 |---|---|---|
-| **Installer** | `Masar-Setup-1.9.2.exe` | Installs Masar and adds a desktop shortcut, no administrator rights needed |
-| **Portable** | `Masar-Portable-1.9.2.exe` | One file that opens without installing |
+| **Installer** | `Masar-Setup-1.9.3.exe` | Installs Masar and adds a desktop shortcut, no administrator rights needed |
+| **Portable** | `Masar-Portable-1.9.3.exe` | One file that opens without installing |
 
 Both files are on the [releases page](../../../releases/latest). Each is about 290 MB, mostly recorded speech, and runs on Windows 10 and 11.
 
@@ -87,6 +89,7 @@ No account, no ads, no tracking. Nothing leaves the device unless you use:
 
 - **Gemini** calls or stories: what you say goes to Google, whose terms require users to be 18 or older.
 - Podcasts: the device connects to the publisher's site.
+- Windows app: it asks GitHub for the latest version number once a day. You can turn this off in the settings.
 - Game clips: they play directly from YouTube.
 - Speech recognition: some browsers, such as Chrome, send audio to their own server.
 

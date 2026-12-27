@@ -9,10 +9,18 @@ const listeners = new Set();
 // يزور العناصر المضافة أثناء الدوران — بدون النسخة تصير حلقة لا نهائية.
 const notify = () => [...listeners].forEach((fn) => fn());
 
+/** آيفون أو آيباد. الآيباد يعرّف نفسه كماك، ويفرّقه اللمس */
+export const isApplePhone = (nav = navigator) => /iPhone|iPad|iPod/.test(nav.userAgent) || (/Macintosh/.test(nav.userAgent) && nav.maxTouchPoints > 1);
+/** سفاري نفسه، لا متصفح ثاني ولا المتصفح اللي داخل التطبيقات */
+export const isSafari = (nav = navigator) => /Version\/[\d.]+.*Safari\//.test(nav.userAgent) && !/CriOS|FxiOS|EdgiOS|OPT\/|OPiOS|GSA|DuckDuckGo|YaBrowser/.test(nav.userAgent);
+
 export const pwa = {
   /** هل المتصفح عرض إمكانية التثبيت؟ */
   get canInstall() { return !!deferredPrompt; },
-  get installed() { return matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: window-controls-overlay)').matches; },
+  get installed() { return navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: window-controls-overlay)').matches; },
+  /** متصفحات الآيفون تمسح بيانات أي موقع بعد 7 أيام استخدام بدون فتحه، والمضاف للشاشة الرئيسية مستثنى:
+   *  webkit.org/tracking-prevention */
+  get needsHomeScreen() { return !DESKTOP && isApplePhone() && !this.installed; },
   get offlineReady() { return !!navigator.serviceWorker?.controller; },
   /** failed = المتصفح لا يدعم العمل بدون اتصال (أو رفض تسجيله) */
   get offlineStatus() { return DESKTOP || this.offlineReady ? 'ready' : swStatus; },

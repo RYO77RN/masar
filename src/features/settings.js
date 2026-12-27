@@ -12,6 +12,8 @@ import { DESKTOP } from '../config.js';
 import { naturalCard, offlineVoiceBox, deviceVoiceToggle } from '../ui/voiceNotice.js';
 import { natural } from '../services/natural.js';
 import { aiSetupCard } from '../ui/aiSetup.js';
+import { homeScreenNotice } from '../ui/homeScreen.js';
+import { openReport } from '../ui/report.js';
 import { downloadText, pickFile, transferCard } from '../ui/progressFile.js';
 import { startReset } from '../ui/resetFlow.js';
 import { TAP_SOUNDS } from '../data/skins.js';
@@ -152,7 +154,10 @@ export default {
           pwa.installed ? chip('مثبّت كتطبيق', 'good') : null),
         location.hostname === 'localhost' ? h('p', { class: 'muted small' }, 'إذا نقلت مجلد EnglishPath، شغّل «اختصار سطح المكتب.bat» في مجلد tools عشان يرجع الاختصار يشتغل.') : null,
         h('p', { class: 'muted small' }, `كل شي يشتغل بدون نت، إلا البودكاست المباشر وGemini${DESKTOP ? '' : '، والأصوات أول مرة تسمعها'}.`),
-        pwa.canInstall ? h('button', { class: 'btn btn-primary', onClick: async () => { if (await pwa.install()) toast('تم التثبيت، تلقاه في قائمة ابدأ', 'good'); } }, icon('download', 16), 'ثبّت مسار كتطبيق') : null),
+        pwa.canInstall ? h('button', { class: 'btn btn-primary', onClick: async () => { if (await pwa.install()) toast(/Android/.test(navigator.userAgent) ? 'تم التثبيت، تلقاه مع تطبيقاتك' : 'تم التثبيت، تلقاه في قائمة ابدأ', 'good'); } }, icon('download', 16), 'ثبّت مسار كتطبيق') : null,
+        homeScreenNotice(),
+        DESKTOP ? h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: p.updates, onChange: (e) => set((pp) => { pp.updates = e.target.checked; }) }), 'نبّهني إذا نزلت نسخة جديدة') : null,
+        h('button', { class: 'btn btn-ghost', type: 'button', style: { justifySelf: 'start' }, onClick: () => openReport() }, icon('alert', 16), 'بلّغ عن مشكلة')),
 
       h('a', { class: 'card pick', href: '#/about', style: { border: '1px solid var(--line)', padding: '16px 24px' } },
         icon('shield', 18), h('span', { class: 'pick-body' }, h('strong', null, 'الخصوصية والحقوق'), h('small', { class: 'muted' }, 'وين تنحفظ بياناتك، ومن وين المحتوى')), icon('arrowLeft', 16)),

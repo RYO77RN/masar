@@ -1171,7 +1171,7 @@ well-dressed|adj|حسن الملبس|A well-dressed man opened the door.
 wrongdoer|n|مرتكب الخطأ|The wrongdoer must pay for the damage.
 housewarming|n|حفلة بيت جديد|They invited us to their housewarming.
 down-to-earth|adj|متواضع عملي|He is famous but very down-to-earth.
-sheriff|n|عمدة الشرطة|The sheriff arrested the thieves.
+sheriff|n|رئيس شرطة المقاطعة|The sheriff arrested the thieves.
 ambassador|n|سفير|The ambassador met the president.
 investigator|n|محقّق|The investigator found a clue.
 attacker|n|مهاجم|The police caught the attacker.

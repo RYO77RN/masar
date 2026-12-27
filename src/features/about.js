@@ -1,6 +1,6 @@
 // «عن مسار»: الخصوصية وحقوق المحتوى بكلام قصير، والمصادر والرخص كاملة في قائمة مطوية. راجعها قبل كل نشر.
 import { h, en } from '../core/dom.js';
-import { APP } from '../config.js';
+import { APP, DESKTOP } from '../config.js';
 import { FEEDS } from '../data/feeds.js';
 import { icon } from '../ui/icons.js';
 import { pageHeader } from '../ui/components.js';
@@ -26,7 +26,8 @@ const about = {
           [h('strong', null, 'Gemini: '), 'كلامك وصوتك يروحون لـ Google، ومعهم تقريرك أو نصّك إذا ضغطت زر Gemini فيه. وإذا مفتاحك مجاني، ممكن تستخدم هذا كله لتحسين خدماتها'],
           [h('strong', null, 'التعرّف على الكلام: '), 'بعض المتصفحات، مثل Chrome، ترسل صوتك لخادمها'],
           [h('strong', null, 'البودكاست: '), 'جهازك يتصل بموقع صاحب البرنامج مباشرة'],
-          [h('strong', null, 'لقطات الألعاب: '), 'إذا شغّلت لقطة، جهازك يتصل بيوتيوب، وتنطبق عليها ', h('a', { class: 'link', href: 'https://www.youtube.com/t/terms', target: '_blank', rel: 'noopener' }, 'شروط يوتيوب')])),
+          [h('strong', null, 'لقطات الألعاب: '), 'إذا شغّلت لقطة، جهازك يتصل بيوتيوب، وتنطبق عليها ', h('a', { class: 'link', href: 'https://www.youtube.com/t/terms', target: '_blank', rel: 'noopener' }, 'شروط يوتيوب')]),
+        DESKTOP ? h('p', null, 'مرة في اليوم يسأل التطبيق GitHub عن رقم آخر نسخة، وما يرسل معه شي من بياناتك. تطفيه من الإعدادات.') : null),
 
       card('المحتوى',
         list(
@@ -37,7 +38,7 @@ const about = {
           'حقوق البودكاست لأصحابه، وذكر أسمائهم ما يعني أنهم يدعمون مسار',
           'صوت القراءة ذكاء اصطناعي، مو تسجيل شخص',
           'مسار مستقل، وما له علاقة بأكسفورد ولا بأي جهة مذكورة هنا'),
-        h('p', null, 'لك محتوى هنا وتبي تعدّله أو تحذفه؟ ', APP.contact ? ['راسلنا: ', h('bdi', null, APP.contact)] : 'تواصل مع ناشر هذه النسخة.')),
+        h('p', null, 'لك محتوى هنا وتبي تعدّله أو تحذفه؟ ', APP.contact ? ['راسلنا: ', h('bdi', null, APP.contact)] : ['تواصل معنا من ', ext(APP.report, new URL(APP.report).host)])),
 
       h('details', { class: 'card part sources' },
         h('summary', null, h('h2', null, 'المصادر والرخص'), h('span', { class: 'muted small part-when' }, 'اضغط لعرضها')),

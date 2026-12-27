@@ -86,7 +86,7 @@ waffle|n|وافل|She had a waffle with honey.
 walnut|n|جوز، عين الجمل|There is a walnut on top of the cake.
 lemonade|n|عصير ليمون|We made cold lemonade for our guests.
 chopsticks|n|عيدان الأكل|Can you eat rice with chopsticks?
-kidney bean|n|فاصوليا حمراء|He found a kidney bean on his shirt.
+kidney bean|n|فاصوليا حمراء|I always put kidney beans in my salad.
 okra|n|بامية|My mother cooks okra with meat.
 falafel|n|فلافل|We bought falafel from a small shop.
 tahini|n|طحينة|I like tahini with fish.
