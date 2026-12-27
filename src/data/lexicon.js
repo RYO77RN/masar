@@ -16,6 +16,7 @@ import A2c from './words/a2-extra.js';
 import B1c from './words/b1-extra.js';
 import B2c from './words/b2-extra.js';
 import C1c from './words/c1-extra.js';
+import TOP from './words/top.js';
 import { LEVEL_IDS } from './levels.js';
 
 const BUILTIN = { A1: [...A1, ...A1b], A2: [...A2, ...A2b, ...A2c], B1: [...B1, ...B1b, ...B1c], B2: [...B2, ...B2b, ...B2c], C1: [...C1, ...C1b, ...C1c] };
@@ -41,6 +42,7 @@ export const makeId = (word, pos) => `${word.toLowerCase()}|${pos}`;
 const VERB_FIRST = new Set(('saw spoke broke rose left bent worn written forgotten covered cracked expected fixed pointed polished improved faded '
   + 'spoiled fitted required touching thought lay').split(' '));
 const NOUN_AFTER = /^(?:an?|the|my|your|his|her|its|our|their|every|red|white|on|to|far|top|bottom|turn(?:s|ed|ing)?)$/i;
+const FIXED = new Set(['pron', 'det', 'modal', 'conj', 'prep']); // أنواع ما تتصرّف
 // معناها في النصوص معنى أختها: till ليست صندوق المحاسبة
 const SAME_AS = { till: 'until', rid: 'get rid of' };
 
@@ -64,6 +66,7 @@ class Lexicon {
     for (const [level, rows] of Object.entries(BUILTIN)) {
       for (const row of rows) this.add(level, row, 'core');
     }
+    for (const [level, rows] of Object.entries(TOP)) for (const row of rows) this.add(level, row, 'top');
     for (const cw of customWords) this.add(cw.level, [cw.w, cw.pos, cw.ar, cw.ex || '', cw.topic || 'story'], cw.source || 'custom');
     return this;
   }
@@ -74,7 +77,7 @@ class Lexicon {
     if (this.map.has(id)) return this.map.get(id);
     const entry = { id, w, pos, ar, ex: ex || '', topic: topic || 'basics', level, source };
     this.map.set(id, entry);
-    this.levels[level].push(id);
+    if (source !== 'top') this.levels[level].push(id); // كلمات قسم «أشهر 3000» ليست من كلمات المستوى ولا وحداته
     const key = w.toLowerCase();
     if (!this.forms.has(key)) this.forms.set(key, id);
     return entry;
@@ -96,7 +99,10 @@ class Lexicon {
     const [own, ...bases] = roots(t);
     const list = VERB_FIRST.has(t) && !NOUN_AFTER.test(prev) ? [...bases, own] : [[SAME_AS[t] || t], own, ...bases];
     // أولاً الأصل الذي يصح منه هذا التصريف (cared من الفعل care وليس من car)، ثم أي نوع
-    return find(list, ([w, kinds]) => this.#entry(w, kinds)) || find(list, ([w, , strict]) => (strict ? null : this.#entry(w)));
+    return find(list, ([w, kinds]) => this.#entry(w, kinds)) || find(list, ([w, , strict]) => {
+      const e = strict ? null : this.#entry(w);
+      return e && !(w !== t && e.source === 'top' && FIXED.has(e.pos)) ? e : null; // weed ليست من we، وcanned ليست من can
+    });
   }
 
   /** اسم من كلمتين (dressing gown) أو عبارة من TOGETHER */

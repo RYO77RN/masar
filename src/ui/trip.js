@@ -3,6 +3,7 @@
 // «ليل البر» و«لعبة قديمة» لهما رسمهما الخاص.
 import { h } from '../core/dom.js';
 import { currentSkin } from '../services/look.js';
+import { roadCar, drive, hop, calm, restAway } from './motion.js';
 
 const svg = (cls, box, body, extra = '') => `<svg class="${cls}" viewBox="0 0 ${box}" ${extra} aria-hidden="true" focusable="false">${body}</svg>`;
 const slice = 'preserveAspectRatio="xMidYMax slice"';
@@ -194,9 +195,41 @@ const ART = {
   pixel: () => [pixelBack(), sprite('trip-cloud a', PX_CLOUD), sprite('trip-cloud b', PX_CLOUD), sprite('trip-home', PX_HOME), sprite('trip-city', PX_CITY), sprite('trip-car', PX_CAR)],
 };
 
+let first = true; // أول ظهور بعد فتح الموقع: السيارة تدخل من طرف الشاشة
+
+/** «لوحة الطريق»: مشهد مجسّم من القلعة إلى لندن، والعنوان والزر على السماء. الليل والنهار من world.css */
+export function roadScene({ done, goal, head = null, demo = false }) {
+  const p = Math.max(0, Math.min(1, done / goal || 0));
+  const car = roadCar();
+  const lane = (cls, body) => h('span', { class: `t3-lane ${cls}` }, h('span', { class: body }));
+  // الغيوم والطيارة والطيور في ممرات بعرض المشهد، وكلها خلف البر فتمر ورا البرج
+  const sky = h('div', { class: 't3-sky', 'aria-hidden': 'true' }, lane('c1', 't3-cloud'), lane('c2', 't3-cloud'), lane('c3', 't3-cloud'), lane('fly', 't3-plane'),
+    h('span', { class: 't3-lane birds' }, h('span', { class: 't3-birds' }, h('i'), h('i'), h('i'))), h('span', { class: 't3-balloon' }), h('span', { class: 't3-shoot' }));
+  const el = h('section', { class: 'trip-3d', style: { '--p': p } },
+    sky, h('div', { class: 't3-land' }),
+    h('div', demo ? { class: 't3-route' } : { class: 't3-route', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': goal, 'aria-valuenow': Math.min(done, goal), 'aria-label': 'رحلة اليوم: تقدّمك في هدف اليوم' }, car),
+    head ? h('div', { class: 't3-head' }, head) : null,
+    demo ? null : h('div', { class: 't3-cap' }, h('span', null, p >= 1 ? 'وصلت، اكتمل هدف اليوم' : 'هدف اليوم'), h('bdi', { class: 'en', dir: 'ltr' }, `${Math.min(done, goal)} / ${goal}`)));
+  car.addEventListener('click', () => hop(car));
+  if (matchMedia('(hover: hover)').matches) el.addEventListener('pointermove', (e) => { // السماء تتبع الماوس شوي، فيصير للمشهد عمق
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(2));
+    el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(2));
+  }, { passive: true });
+  if (demo) return el;
+  restAway(el);
+  const from = first ? Math.min(shown, p) - 0.4 : shown;
+  shown = p;
+  first = false;
+  if (p > from) requestAnimationFrame(() => {
+    if (car.isConnected) drive(car, (p - from) * (car.parentElement.clientWidth - car.clientWidth), 1900);
+  });
+  return el;
+}
+
 let shown = 0; // آخر موضع ظهرت فيه المركبة: ترجع للرئيسية فتشوفها تكمل من مكانها
 
-/** done من goal. يرجع null إذا الشكل بدون رحلة (لوحة الطريق تبقى بشريط التقدّم). demo: داخل بطاقة المعاينة */
+/** done من goal. يرجع null في «لوحة الطريق»: لها roadScene. demo: داخل بطاقة المعاينة */
 export function tripScene({ skin = currentSkin().id, done, goal, demo = false }) {
   if (!ART[skin]) return null;
   const p = Math.max(0, Math.min(1, done / goal || 0));
@@ -212,9 +245,10 @@ export function tripScene({ skin = currentSkin().id, done, goal, demo = false })
   el.innerHTML = `${layers.join('')}<div class="trip-road"></div><div class="trip-route">${coins}${car}</div>`;
   if (demo) return el;
   el.append(h('div', { class: 'trip-cap' }, h('span', null, full ? 'وصلت، اكتمل هدف اليوم' : 'هدف اليوم'), h('bdi', { class: 'en', dir: 'ltr' }, `${Math.min(done, goal)} / ${goal}`)));
+  restAway(el);
   const from = shown;
   shown = p;
-  if (p > from && !matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(() => {
+  if (p > from && !calm()) requestAnimationFrame(() => {
     const carEl = el.querySelector('.trip-car');
     const run = carEl?.parentElement.clientWidth - carEl?.getBoundingClientRect().width;
     if (run > 0) carEl.animate([{ transform: `translateX(${(p - from) * run}px)` }, { transform: 'none' }], { duration: 1100, easing: 'cubic-bezier(.22, 1, .36, 1)' });

@@ -7,6 +7,7 @@ import { ECONOMY } from '../config.js';
 import { STORIES, BOOKS, bookById, storyById, GENRES, genreLabel } from '../data/stories.js';
 import { LEVELS, levelInfo, levelIndex } from '../data/levels.js';
 import { lexicon, POS_LABELS } from '../data/lexicon.js';
+import { coverArt } from '../ui/art.js';
 import { coverage, coverageLabel } from '../engine/reading.js';
 import { spend, addPoints, addCapped } from '../engine/economy.js';
 import { storyPrompt, validateStory } from '../engine/ai.js';
@@ -53,7 +54,7 @@ function storyCard(st, s) {
       if (unlocked || await unlockStory(st)) navigate(`/stories/${st.id}`);
     },
   },
-  h('div', { class: `story-cover g-${st.genre}` },
+  h('div', { class: `story-cover g-${st.genre}` }, coverArt(st.genre),
     levelBadge(st.level),
     unlocked ? (prog?.completed ? h('span', { class: 'cover-tag' }, icon('check', 14), 'مقروءة') : st.ai ? h('span', { class: 'cover-tag' }, 'Gemini') : st.free ? h('span', { class: 'cover-tag' }, 'مجانية') : null)
       : h('span', { class: 'cover-tag lock' }, icon('lock', 14), `${storyCost(st)} نقطة`),
@@ -73,7 +74,7 @@ const nextChapter = (b, s) => b.chapters.find((c) => !s.stories[c.id]?.completed
 function bookCard(b, s) {
   const done = chaptersDone(b, s);
   return h('a', { class: `book-card g-${b.genre}`, href: `#/books/${b.id}` },
-    h('div', { class: 'book-cover' },
+    h('div', { class: 'book-cover' }, coverArt(b.genre),
       levelBadge(b.level),
       h('div', { class: 'cover-title', dir: 'ltr', lang: 'en' }, b.title),
       h('small', { dir: 'ltr', lang: 'en' }, `${b.chapters.length} chapters`)),
@@ -204,7 +205,7 @@ const bookPage = {
     return h('div', { class: 'page book-page' },
       h('a', { href: '#/stories', class: 'link back' }, icon('arrowRight', 16), 'المكتبة'),
       h('section', { class: `book-hero g-${b.genre}` },
-        h('div', { class: 'book-cover' }, levelBadge(b.level), h('div', { class: 'cover-title', dir: 'ltr', lang: 'en' }, b.title), h('small', { dir: 'ltr', lang: 'en' }, `${b.chapters.length} chapters`)),
+        h('div', { class: 'book-cover' }, coverArt(b.genre), levelBadge(b.level), h('div', { class: 'cover-title', dir: 'ltr', lang: 'en' }, b.title), h('small', { dir: 'ltr', lang: 'en' }, `${b.chapters.length} chapters`)),
         h('div', { class: 'grow' },
           h('h1', null, b.titleAr),
           h('p', null, b.descAr),

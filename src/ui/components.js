@@ -1,9 +1,11 @@
 // مكوّنات واجهة مشتركة
 import { h, en } from '../core/dom.js';
 import { icon } from './icons.js';
+import { art, sectionArt } from './art.js';
 import { speech } from '../services/speech.js';
 import { getState } from '../core/store.js';
 import { APP } from '../config.js';
+import { driveBar } from './motion.js';
 
 export function toast(message, kind = 'info', ms = 2800) {
   let host = document.querySelector('.toasts');
@@ -56,10 +58,13 @@ export function confirmDialog(title, text, { okLabel = 'تأكيد', danger = fa
   });
 }
 
+/** kind: 'road' = طريق الجلسة، والسيارة تمشي مع كل سؤال */
 export function progressBar(value, { kind = '', label = '' } = {}) {
   const v = Math.max(0, Math.min(1, value || 0));
-  return h('div', { class: `bar ${kind}`, role: 'progressbar', 'aria-valuenow': Math.round(v * 100), 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': label },
-    h('div', { class: 'bar-fill', style: { width: `${v * 100}%` } }));
+  const fill = h('div', { class: 'bar-fill', style: { width: `${v * 100}%` } });
+  const bar = h('div', { class: `bar ${kind}`, role: 'progressbar', 'aria-valuenow': Math.round(v * 100), 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': label }, fill);
+  if (kind === 'road') driveBar(bar, fill, v, label);
+  return bar;
 }
 
 /** حلقة تقدّم دائرية */
@@ -67,7 +72,7 @@ export function ring(value, { size = 120, stroke = 6, label = '', sub = '' } = {
   const v = Math.max(0, Math.min(1, value || 0));
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
-  const el = h('div', { class: 'ring', style: { width: `${size}px`, height: `${size}px` } });
+  const el = h('div', { class: 'ring', style: { width: `${size}px`, height: `${size}px`, '--c': c } });
   el.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
     <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="${stroke}"/>
     <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="var(--brand)" stroke-width="${stroke}"
@@ -110,9 +115,11 @@ export function emptyState(ic, title, text, action) {
     action || null);
 }
 
+/** عنوان الصفحة، ومعه مجسم القسم إذا كانت صفحة قسم */
 export function pageHeader(title, subtitle, extra) {
+  const pic = sectionArt(location.hash.slice(1).split('?')[0]);
   return h('header', { class: 'page-head' },
-    h('div', null, h('h1', null, title), subtitle ? h('p', { class: 'muted' }, subtitle) : null),
+    h('div', { class: 'page-title' }, pic ? h('div', { class: 'page-art' }, art(pic, 'pin', 1)) : null, h('div', null, h('h1', null, title), subtitle ? h('p', { class: 'muted' }, subtitle) : null)),
     extra || null);
 }
 

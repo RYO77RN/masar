@@ -10,6 +10,9 @@ import { placementQuiz, placementNote } from '../ui/quiz.js';
 import { setLevel } from '../engine/path.js';
 import { navigate } from '../core/router.js';
 import { APP } from '../config.js';
+import { roadScene } from '../ui/trip.js';
+import { art } from '../ui/art.js';
+import { currentSkin } from '../services/look.js';
 import { homeScreenNotice } from '../ui/homeScreen.js';
 import { receiveProgress, undoNotice } from '../ui/progressFile.js';
 
@@ -27,7 +30,8 @@ export default {
     // الخطوة الأولى بجانبها لوحة الطريق، والباقي بطاقة واحدة في الوسط
     const show = () => {
       root.classList.toggle('solo', step > 0);
-      if (step === 0) { root.replaceChildren(h('div', { class: 'ob-main' }, stepWelcome()), h('div', { class: 'ob-side' }, levelsSign())); return; }
+      if (step === 0) { const scene = () => (currentSkin().id === 'road' ? h('div', { class: 'ob-scene' }, roadScene({ done: 0.5, goal: 1, demo: true })) : '');
+        root.replaceChildren(scene(), h('div', { class: 'ob-main' }, stepWelcome()), h('div', { class: 'ob-side' }, scene(), levelsSign())); return; }
       root.replaceChildren(h('div', { class: 'ob-card card' },
         h('div', { class: 'ob-steps' }, [1, 2].map((i) => h('span', { class: i <= step ? 'on' : '' }))),
         [null, stepLevel, stepGoal][step]()));
@@ -48,9 +52,9 @@ export default {
         h('h1', null, 'إنجليزي من A1 إلى C1، مشروح بالعربي'),
         h('p', { class: 'lead' }, 'تتعلّم كلمات اليوم، ومسار يرجّع لك كل كلمة قبل ما تنساها'),
         h('ul', { class: 'ob-features' },
-          h('li', null, icon('list', 18), `${lexicon.size.toLocaleString('en')} كلمة و${GRAMMAR.length} درس قواعد محفوظة داخل التطبيق`),
-          h('li', null, icon('headphones', 18), 'بودكاست وقصص ومحادثات على مستواك'),
-          h('li', null, icon('shield', 18), 'بدون حساب، وتقدّمك يبقى على جهازك')),
+          h('li', null, art('words', 'list', 18), `${lexicon.size.toLocaleString('en')} كلمة و${GRAMMAR.length} درس قواعد محفوظة داخل التطبيق`),
+          h('li', null, art('podcasts', 'headphones', 18), 'بودكاست وقصص ومحادثات على مستواك'),
+          h('li', null, art('home', 'shield', 18), 'بدون حساب، وتقدّمك يبقى على جهازك')),
         homeScreenNotice(),
         h('label', { class: 'field' }, h('span', null, 'اسمك (اختياري)'), input),
         h('button', { class: 'btn btn-primary btn-lg', onClick: () => go(1) }, 'ابدأ'),

@@ -1,6 +1,7 @@
 // تطبيق الويب (PWA): التثبيت كتطبيق، والعمل بدون اتصال، ونبضة تبقي الخادم المحلي شغّالاً.
 import { DESKTOP } from '../config.js';
 import { FEEDS } from '../data/feeds.js';
+import { ART_FILES } from '../ui/art.js';
 
 let deferredPrompt = null;
 let swStatus = 'pending'; // pending | ready | failed
@@ -47,7 +48,7 @@ export function initPWA() {
     // (ننتظر قليلاً حتى تكتمل الخطوط والأيقونات)
     setTimeout(() => {
       const urls = [location.href.split('#')[0], ...performance.getEntriesByType('resource').map((e) => e.name),
-        new URL('assets/voice/index.json', location.href).href, ...FEEDS.map((f) => new URL(`src/data/episodes/${f.id}.json`, location.href).href)];
+        new URL('assets/voice/index.json', location.href).href, ...ART_FILES.map((f) => new URL(f, location.href).href), ...FEEDS.map((f) => new URL(`src/data/episodes/${f.id}.json`, location.href).href)];
       reg.active?.postMessage({ type: 'precache', urls });
       notify();
     }, 3000);

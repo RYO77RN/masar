@@ -32,6 +32,7 @@ const about = {
       card('المحتوى',
         list(
           'الكلمات والدروس والقصص مكتوبة لمسار، ومستوياتها تقريبية',
+          'ترتيب «أشهر 3000 كلمة» من قائمة NGSL المفتوحة، وليس من قائمة أكسفورد',
           'الكتب تبسيط لأعمال قديمة انتهت حقوقها',
           'لقطات الألعاب ملك أصحابها، وتشتغل من قنواتهم الرسمية في يوتيوب بدون نسخ',
           'الجمل اللي بأجواء الألعاب من كتابة مسار',
@@ -43,6 +44,9 @@ const about = {
       h('details', { class: 'card part sources' },
         h('summary', null, h('h2', null, 'المصادر والرخص'), h('span', { class: 'muted small part-when' }, 'اضغط لعرضها')),
         h('div', { class: 'sources-body' },
+          h('h3', null, 'أشهر 3000 كلمة'),
+          list(
+            ['الترتيب من ', ext('https://www.newgeneralservicelist.com/new-general-service-list', 'New General Service List 1.2'), ' (Browne, Culligan, Phillips) برخصة ', ext('https://creativecommons.org/licenses/by-sa/4.0/', 'CC BY-SA 4.0'), '، مع تعديلات: الإملاء بريطاني، وحذفنا كلمات وأضفنا الأعداد والأيام والشهور وكلمات يومية']),
           h('h3', null, 'الصوتيات'),
           list(
             [ext('https://learningenglish.voanews.com/p/6861.html', 'VOA Learning English'), ': تسمح بإعادة استخدام موادها مع ذكر المصدر، فتقدر تحمّلها'],

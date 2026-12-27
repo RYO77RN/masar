@@ -4,6 +4,7 @@
 import onboarding from './onboarding.js';
 import dashboard from './dashboard.js';
 import path from './path.js';
+import top from './top.js';
 import review from './review.js';
 import words from './words.js';
 import grammar from './grammar.js';
@@ -27,6 +28,7 @@ export const FEATURES = [
   onboarding,
   dashboard,
   ...path,
+  ...top,
   review,
   words,
   ...grammar,

@@ -16,7 +16,14 @@ for (const f of readdirSync(build).filter((n) => /^manifest-\d+\.json$/.test(n))
 
 const groups = new Map();
 const missing = [];
+const source = new Map(); // المقطع المنسوخ ← أصله
 for (const c of clips) {
+  if (c.from) { // نسخة من تسجيل موجود
+    const key = c.from.find((k) => M[k]);
+    if (!key) { missing.push(c.text); continue; }
+    M[c.key] = { sig: M[key].sig };
+    source.set(c.key, key);
+  }
   const m = M[c.key];
   if (!m) { if (!c.base) missing.push(c.text); continue; } // النوع الثاني بنفس النطق: محذوف عمداً
   (groups.get(c.pack) || groups.set(c.pack, []).get(c.pack)).push(c.key);
@@ -29,7 +36,7 @@ const packs = [];
 const index = [];
 let total = 0;
 for (const [name, keys] of groups) {
-  const bufs = keys.map((k) => readFileSync(path.join(build, 'clips', `${k}.mp3`)));
+  const bufs = keys.map((k) => readFileSync(path.join(build, 'clips', `${source.get(k) || k}.mp3`)));
   const data = Buffer.concat(bufs);
   const file = `${name}.${createHash('sha256').update(data).digest('hex').slice(0, 8)}.bin`;
   keep.add(file);

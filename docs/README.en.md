@@ -63,6 +63,22 @@ Masar (مسار, "path") teaches English to Arabic speakers. You learn today's w
       <p align="center"><b>Reports</b><br>Where you are weak, and what to do</p>
     </td>
   </tr>
+  <tr>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="images/top-dark.png">
+        <img src="images/top-light.png" alt="The top 3000 words section: progress on the road, and the steps">
+      </picture>
+      <p align="center"><b>Top 3000 words</b><br>30 open steps of 100 words each: listen, practise, then test yourself</p>
+    </td>
+    <td width="50%">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="images/games-dark.png">
+        <img src="images/games-light.png" alt="Games page: word match, true or false, sentence order, letter order">
+      </picture>
+      <p align="center"><b>Games</b><br>Seven games with the words you have learned</p>
+    </td>
+  </tr>
 </table>
 
 <p><img src="images/signs-en.webp" alt="Four road signs: 77 grammar lessons, 60 stories, 22 audiobooks, 10 dialogues" width="100%"></p>
@@ -77,10 +93,10 @@ Six looks for the interface, unlocked with study points:
 
 | Version | File | Difference |
 |---|---|---|
-| **Installer** | `Masar-Setup-1.9.4.exe` | Installs Masar and adds a desktop shortcut, no administrator rights needed |
-| **Portable** | `Masar-Portable-1.9.4.exe` | One file that opens without installing |
+| **Installer** | `Masar-Setup-2.0.0.exe` | Installs Masar and adds a desktop shortcut, no administrator rights needed |
+| **Portable** | `Masar-Portable-2.0.0.exe` | One file that opens without installing |
 
-Both files are on the [releases page](../../../releases/latest). Each is about 290 MB, mostly recorded speech, and runs on Windows 10 and 11.
+Both files are on the [releases page](../../../releases/latest). Each is about 300 MB, mostly recorded speech, and runs on Windows 10 and 11.
 
 > **On first launch** Windows may show "Windows protected your PC", because the app is not code signed. Choose **More info**, then **Run anyway**.
 > To check that your file is the original, compare its hash with `SHA256SUMS.txt`.
@@ -121,6 +137,6 @@ The [architecture](ARCHITECTURE.md), [build](BUILD.md) and [contributing](CONTRI
 
 Masar's code and original content (words, lessons, stories, drawings) are under the [MIT license](../LICENSE).
 
-The voice, fonts, podcasts, audiobooks and game clips belong to their owners, listed in [THIRD-PARTY.md](THIRD-PARTY.md). Masar is an independent project and is not affiliated with Oxford or anyone else named here.
+The voice, fonts, podcasts, audiobooks, game clips and the word order of the top 3000 section belong to their owners, listed in [THIRD-PARTY.md](THIRD-PARTY.md). Masar is an independent project and is not affiliated with Oxford or anyone else named here.
 
 <p align="center"><sub>5nee3a · <a href="https://www.youtube.com/@5nee3a">Support the channel here</a></sub></p>

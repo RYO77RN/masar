@@ -35,7 +35,8 @@ test('كل كلمة في المعجم داخل وحدة واحدة بالضبط�
     }
     assert.equal(new Set(UNITS[l].map((u) => u[0])).size, UNITS[l].length, `عناوين مكررة في ${l}`);
   }
-  for (const e of lexicon.all()) assert.ok(at.has(e.id), `بلا وحدة: ${e.id}. شغّل node tools/path/build-units.mjs`);
+  // كلمات «أشهر 3000» الإضافية لها قسمها، وليست من المسار
+  for (const e of lexicon.all().filter((x) => x.source !== 'top')) assert.ok(at.has(e.id), `بلا وحدة: ${e.id}. شغّل node tools/path/build-units.mjs`);
 });
 
 test('كل دروس القواعد موزّعة على الوحدات', () => {

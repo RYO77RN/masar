@@ -29,6 +29,8 @@ export function createInitialState() {
     cards: {},
     // المسار: الوحدات المكتملة { [unitId]: { at, score, skip? } }، وأعلى مستوى انفتح، واختبارات المستويات
     path: { reached: null, done: {}, levels: {}, tries: {} },
+    // أشهر 3000 كلمة: الخطوات التي نجحت في اختبارها { [stepId]: { at, score } }
+    top: { done: {} },
     // معايرة شخصية خفيفة للجدولة
     engine: { intervalMod: 1, observed: null, predicted: null, samples: 0, at: null },
     stats: {

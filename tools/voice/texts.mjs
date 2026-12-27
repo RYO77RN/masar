@@ -12,6 +12,7 @@ import { LINE_WORLDS } from '../../src/data/gameLines.js';
 import { filledSentence } from '../../src/engine/grammar.js';
 import { tokenize } from '../../src/engine/reading.js';
 import { spoken, voiceKey } from '../../src/services/voiceKey.js';
+import TOP from '../../src/data/top3000.js';
 
 export const TEST_LINE = 'Hello! Learning English is a journey, one word at a time.';
 const MALE = new Set(['Adam', 'Tom', 'Daniel', 'Mark', 'Professor Hale']);
@@ -32,12 +33,19 @@ lexicon.init([]);
 add('ui', TEST_LINE);
 const wordPack = new Map(); // كل 30 كلمة مع أمثلتها في ملف واحد، بترتيب التعلّم نفسه
 for (const e of lexicon.all()) {
-  const n = wordPack.get(e.level) || 0;
-  wordPack.set(e.level, n + 1);
-  const pack = `w-${e.level.toLowerCase()}-${String(Math.floor(n / 30)).padStart(2, '0')}`;
+  const set = e.source === 'top' ? 'top' : e.level.toLowerCase(); // كلمات «أشهر 3000» في ملفاتها، فما تتغيّر ملفات المستويات
+  const n = wordPack.get(set) || 0;
+  wordPack.set(set, n + 1);
+  const pack = `w-${set}-${String(Math.floor(n / 30)).padStart(2, '0')}`;
   add(pack, e.w, { level: e.level, kind: 'word', pos: e.pos }); // record.py يسقط pos إذا النطق واحد
   if (e.ex) add(pack, e.ex, { level: e.level });
 }
+// «أشهر 3000 كلمة»: نسخة من نطق كلمات كل خطوة في ملف واحد صغير، فتشتغل المئة كلمة بتحميل واحد بدل عشرات الملفات
+TOP.forEach((line, i) => line.split(', ').forEach((id) => {
+  const [w, pos] = id.split('|');
+  const key = voiceKey(`${w}#top`);
+  if (!out.has(key)) out.set(key, { key, from: [voiceKey(`${w}#${pos}`), voiceKey(w)], pack: `t-${String(i + 1).padStart(2, '0')}`, text: w, kind: 'copy' });
+}));
 for (const l of GRAMMAR) for (const [en] of l.ex) add(`g-${l.level.toLowerCase()}`, en, { level: l.level });
 // الجملة الصحيحة لكل سؤال قواعد: ينطقها دفتر الأخطاء
 for (const l of GRAMMAR) for (const q of l.quiz) add(`q-${l.level.toLowerCase()}`, filledSentence(q, q[2]), { level: l.level });

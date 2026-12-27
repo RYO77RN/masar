@@ -58,7 +58,7 @@ export function quiz({ title, total = null, max = total, tip = null, next, onAns
     replace(el,
       h('div', { class: 'review-top' },
         h('button', { class: 'icon-btn', 'aria-label': 'خروج', title: 'خروج', onClick: onExit }, icon('x', 20)),
-        progressBar(results.length / max, { label: title }),
+        progressBar(results.length / max, { kind: 'road', label: title }),
         h('span', { class: 'pill' }, total ? h('span', { dir: 'ltr' }, `${results.length + 1} / ${total}`) : h('span', null, results.length + 1))),
       h('div', { class: 'review-card card' }, h('div', { class: 'question' }, h('div', { class: 'card-tags muted small' }, title), view.nodes)),
       h('div', { class: 'review-foot' }, h('button', { class: 'btn btn-ghost', onClick: () => answer(null) }, 'لا أعرف')),

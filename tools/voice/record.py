@@ -188,7 +188,7 @@ def main():
     opts = dict(a.split('=', 1) for a in sys.argv[5:])       # packs=a,b  shard=0/4  kinds=word,line
     only = set(opts['packs'].split(',')) if 'packs' in opts else None
     shard, of = map(int, opts.get('shard', '0/1').split('/'))
-    clips = json.load(open(src, encoding='utf-8'))
+    clips = [c for c in json.load(open(src, encoding='utf-8')) if c['kind'] != 'copy']  # النسخ يجمعها pack.mjs
     by_key = {c['key']: c for c in clips}
     if only:
         clips = [c for c in clips if c['pack'] in only]

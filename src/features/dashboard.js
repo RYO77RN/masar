@@ -19,7 +19,10 @@ import { progressBar, statCard, levelBadge } from '../ui/components.js';
 import { dailyTip, claimDailyTip } from './tips.js';
 import { listenToday } from './podcasts.js';
 import { nextLesson } from './grammar.js';
-import { tripScene } from '../ui/trip.js';
+import { tripScene, roadScene } from '../ui/trip.js';
+import { art } from '../ui/art.js';
+import { currentSkin } from '../services/look.js';
+import { currentStep, topProgress } from '../engine/top.js';
 import { homeScreenNotice } from '../ui/homeScreen.js';
 import { updateNotice } from '../ui/updateNotice.js';
 
@@ -43,8 +46,15 @@ function roadSign(s) {
     h('div', { class: 'sign-foot' }, h('span', null, 'المسافة بالكلمات'), h('span', { class: 'en', dir: 'ltr' }, 'Distance in words')));
 }
 
-const pick = (ic, title, sub, href) => h('a', { class: 'pick', href },
-  icon(ic, 18), h('span', { class: 'pick-body' }, h('strong', null, title), h('small', { class: 'muted' }, sub)), icon('arrowLeft', 16));
+const pick = (pic, ic, title, sub, href) => h('a', { class: 'pick', href },
+  art(pic, ic, 18), h('span', { class: 'pick-body' }, h('strong', null, title), h('small', { class: 'muted' }, sub)), icon('arrowLeft', 16));
+
+/** قسم «أشهر 3000 كلمة»: خطوتك فيه، أو تعريف به لمن ما دخله */
+const topPick = (s) => {
+  const step = currentStep(s);
+  const { words } = topProgress(s);
+  return pick('top', 'trophy', 'أشهر 3000 كلمة', !words || !step ? '30 خطوة جاهزة، كل خطوة 100 كلمة' : `أنت في الخطوة ${step.n}، ومعك ${words.toLocaleString('en')} كلمة`, '#/top');
+};
 
 export default {
   id: 'dashboard',
@@ -58,7 +68,6 @@ export default {
     const d = s.stats.daily[today()] || { answers: 0, correct: 0 };
     const goal = s.profile.dailyGoal;
     const streak = displayStreak(s, today());
-    const goalDone = s.economy.lastGoalDay === today();
     const reviews = Math.min(dueCount, queue.length);
 
     // خلصت كلمات الوحدة أو وحدات المستوى؟ الخطوة التالية هي الاختبار، لأنه يفتح ما بعده
@@ -68,20 +77,17 @@ export default {
     const due = reviews ? arNum(reviews, 'مراجعة واحدة', 'مراجعتين', 'مراجعات', 'مراجعة') : '';
     const work = [due, newCount ? arNum(newCount, 'كلمة جديدة', 'كلمتين جديدتين', 'كلمات جديدة', 'كلمة جديدة') : '', fixCount ? `${fixCount} من أخطائك` : ''].filter(Boolean).join('، و');
     const sub = test ? `${test.why}${due ? `، وعندك ${due}` : ''}` : work || 'ما عليك مراجعات الآن';
-    const trip = tripScene({ done: d.answers, goal }); // null في «لوحة الطريق»: يبقى شريط التقدّم
-    const hero = h('section', { class: 'today' },
-      h('div', { class: 'today-text' },
-        h('h1', null, 'جلسة اليوم'),
+    const text = [h('h1', null, 'جلسة اليوم'),
         h('p', { class: 'today-sub' }, sub),
         h('div', { class: 'row gap wrap' },
           test ? h('a', { class: 'btn btn-primary btn-lg', href: test.href }, test.label) : null,
           queue.length
             ? h('a', { class: `btn ${test ? 'btn-ghost' : 'btn-primary'} btn-lg`, href: '#/review' }, test ? 'ابدأ المراجعات' : 'ابدأ الجلسة')
-            : test ? null : h('a', { class: 'btn btn-primary btn-lg', href: '#/review?mode=extra' }, 'تعلّم 5 كلمات إضافية')),
-        trip ? null : h('div', { class: 'today-goal' },
-          h('div', { class: 'row' }, h('span', null, goalDone ? 'اكتمل هدف اليوم' : 'هدف اليوم'), h('bdi', { dir: 'ltr', class: 'en' }, `${Math.min(d.answers, goal)} / ${goal}`)),
-          progressBar(Math.min(1, d.answers / goal), { label: 'هدف اليوم' }))),
-      roadSign(s));
+            : test ? null : h('a', { class: 'btn btn-primary btn-lg', href: '#/review?mode=extra' }, 'تعلّم 5 كلمات إضافية'))];
+    // «لوحة الطريق»: الكلام على سماء المشهد. باقي الأشكال: رحلتها فوق والكلام تحتها
+    const scenic = currentSkin().id === 'road';
+    const trip = scenic ? roadScene({ done: d.answers, goal, head: text }) : tripScene({ done: d.answers, goal });
+    const hero = h('section', { class: `today ${scenic ? 'solo' : ''}` }, scenic ? null : h('div', { class: 'today-text' }, text), roadSign(s));
 
     const stats = h('section', { class: 'stats-grid' },
       statCard({ label: 'أيام متتالية', value: streak, sub: `أطول سلسلة ${s.economy.best}${s.economy.freezes ? `، وعندك ${s.economy.freezes} تجميد` : ''}` }),
@@ -130,13 +136,14 @@ export default {
     const listenMin = Math.floor(listenToday(s) / 60);
     const practice = h('section', { class: 'card' },
       h('div', { class: 'card-head' }, h('h2', null, 'بعد الجلسة')),
-      lesson ? pick('rules', lesson.titleAr, `درس قواعد لمستوى ${lesson.level}`, `#/grammar/${lesson.id}`) : null,
-      chapter ? pick('book', reading.b.titleAr, `كمّل كتابك: الفصل ${chapter.n} من ${reading.b.chapters.length}`, `#/stories/${chapter.id}`)
-        : st ? pick('book', st.x.titleAr, `قصة، ${arMinutes(st.x.minutes)}، تعرف ${pct(st.cov.ratio)} من كلماتها`, `#/stories/${st.x.id}`) : null,
-      pick('headphones', 'البودكاست', listenMin ? `استمعت اليوم ${listenMin} دقيقة` : 'حلقة قصيرة على مستواك', '#/podcasts'),
-      world ? pick('game', `جمل ألعاب: ${world.title}`, `${world.lines.length} جمل تسمعها ثم اختبار بسيط`, `#/podcasts/lines/${world.id}`) : null,
-      talk ? pick('chat', talk.titleAr, `محادثة لمستوى ${talk.level}`, `#/conversation/${talk.id}`) : null,
-      pick('mic', 'تحدّث', s.voice.turns ? `${s.voice.turns} رد قلته حتى الآن` : 'محادثة بصوتك مع Gemini', '#/voice'));
+      lesson ? pick('grammar', 'rules', lesson.titleAr, `درس قواعد لمستوى ${lesson.level}`, `#/grammar/${lesson.id}`) : null,
+      chapter ? pick('stories', 'book', reading.b.titleAr, `كمّل كتابك: الفصل ${chapter.n} من ${reading.b.chapters.length}`, `#/stories/${chapter.id}`)
+        : st ? pick('stories', 'book', st.x.titleAr, `قصة، ${arMinutes(st.x.minutes)}، تعرف ${pct(st.cov.ratio)} من كلماتها`, `#/stories/${st.x.id}`) : null,
+      topPick(s),
+      pick('podcasts', 'headphones', 'البودكاست', listenMin ? `استمعت اليوم ${listenMin} دقيقة` : 'حلقة قصيرة على مستواك', '#/podcasts'),
+      world ? pick('games', 'game', `جمل ألعاب: ${world.title}`, `${world.lines.length} جمل تسمعها ثم اختبار بسيط`, `#/podcasts/lines/${world.id}`) : null,
+      talk ? pick('chat', 'chat', talk.titleAr, `محادثة لمستوى ${talk.level}`, `#/conversation/${talk.id}`) : null,
+      pick('voice', 'mic', 'تحدّث', s.voice.turns ? `${s.voice.turns} رد قلته حتى الآن` : 'محادثة بصوتك مع Gemini', '#/voice'));
 
     // معلومة اليوم (مجانية)
     const daily = dailyTip(s);

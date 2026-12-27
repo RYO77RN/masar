@@ -13,9 +13,11 @@ import {
 } from '../engine/path.js';
 import { speech } from '../services/speech.js';
 import { icon } from '../ui/icons.js';
+import { art, prop } from '../ui/art.js';
 import { pageHeader, progressBar, levelBadge, chip, speakButton, emptyState } from '../ui/components.js';
 import { quiz, placementQuiz, placementNote } from '../ui/quiz.js';
 import { navigate } from '../core/router.js';
+import { roadCar, driveAlong, showResult, restAway } from '../ui/motion.js';
 
 const ui = { level: null };
 const lessonHref = (u) => `#/review?mode=unit&u=${u.id}`;
@@ -23,16 +25,74 @@ const lessonHref = (u) => `#/review?mode=unit&u=${u.id}`;
 /** رقم الوحدة مثل رقم المخرج: صح للمكتملة، وأخضر اللوحة لوحدتك الآن */
 const node = (status, n) => h('span', { class: `exit exit-${status}` }, status === 'done' ? icon('check', 18) : h('span', null, n));
 
-function stopRow(s, u) {
+// ———— الطريق المتعرّج: محطة يمين ومحطة يسار، وما حول الطريق يتغيّر مع المستوى من البر إلى لندن ————
+const STEP = 112; // المسافة بين محطتين بالبكسل
+const TOP = 28; // مساحة فوق أول محطة عشان السيارة ما تنقص
+const mid = (i) => TOP + STEP * (i + 0.5);
+const RIGHT = 74, LEFT = 26; // مكان المحطة من عرض الخريطة
+const SIDES = {
+  A1: ['palm', 'tent', 'rocks', 'palms', 'fort', 'palm', 'rocks', 'tent', 'palms', 'rocks'],
+  A2: ['palms', 'fort', 'tree', 'rocks', 'palm', 'tree', 'tent', 'palms', 'rocks', 'trees'],
+  B1: ['tree', 'rocks', 'trees', 'palm', 'lamp', 'tree', 'trees', 'rocks', 'post', 'tree'],
+  B2: ['trees', 'lamp', 'bus', 'tree', 'post', 'trees', 'booth', 'lamp', 'tree', 'bus'],
+  C1: ['booth', 'tower', 'tree', 'bus', 'lamp', 'post', 'tower', 'trees', 'booth', 'bus'],
+};
+const at = (i) => (i % 2 ? LEFT : RIGHT);
+
+/** خط الطريق من أول الخريطة إلى المحطة n (وآخرها يكمل لتحت) */
+function roadLine(n, end = false) {
+  let d = `M${at(0)} -20V${mid(0)}`;
+  for (let i = 1; i <= n; i++) { const y = mid(i) - STEP / 2; d += `C${at(i - 1)} ${y} ${at(i)} ${y} ${at(i)} ${mid(i)}`; }
+  return end ? `${d}V${mid(n) + STEP}` : d;
+}
+
+let parked = null; // آخر محطة وقفت عندها السيارة: إذا تغيّرت، تمشي للجديدة قدامك
+
+/** السيارة تمشي على نفس منحنى الطريق من المحطة i-1 إلى i */
+function driveTo(el, i) {
+  requestAnimationFrame(() => {
+    const car = el.querySelector('.t3-car');
+    if (!car?.clientWidth) return;
+    const w = el.querySelector('.map-in').clientWidth / 100;
+    const [x0, y0] = i ? [at(i - 1), mid(i - 1)] : [at(0), -40];
+    const [x1, y1] = [at(i), mid(i)];
+    const y = i ? y1 - STEP / 2 : (y0 + y1) / 2;
+    driveAlong(car, Array.from({ length: 21 }, (_, k) => {
+      const t = k / 20, u = 1 - t;
+      const px = u * u * (u + 3 * t) * x0 + t * t * (t + 3 * u) * x1;
+      const py = u ** 3 * y0 + 3 * u * t * y + t ** 3 * y1;
+      return [(px - x1) * w, py - y1];
+    }));
+  });
+}
+
+function roadMap(s, level, units) {
+  const now = units.findIndex((u) => unitStatus(s, u) === 'current');
+  const passed = now >= 0 ? now : units.filter((u) => unitStatus(s, u) === 'done').length - 1;
+  const all = roadLine(units.length - 1, true);
+  const line = (cls, d) => `<path class="${cls}" d="${d}" vector-effect="non-scaling-stroke"/>`;
+  const height = TOP + units.length * STEP;
+  const el = h('div', { class: 'road-map', 'data-level': level, style: { height: `${height}px` } });
+  const box = h('div', { class: 'map-in' });
+  box.innerHTML = `<svg class="map-road" viewBox="0 0 100 ${height}" preserveAspectRatio="none" aria-hidden="true">${line('edge', all)}${line('tar', all)}${line('dash', all)}${passed >= 0 ? line('gone', roadLine(passed, now < 0 && passed === units.length - 1)) : ''}</svg>`;
+  box.append(...units.map((u, i) => prop(SIDES[level][(u.n - 1) % 10], { top: `${mid(i)}px`, [i % 2 ? 'left' : 'right']: '10%' })),
+    h('ol', { class: 'stops' }, units.map((u, i) => stopRow(s, u, i))));
+  el.append(box);
+  restAway(el);
+  if (now >= 0 && parked !== units[now].id) { parked = units[now].id; driveTo(el, now); }
+  return el;
+}
+
+function stopRow(s, u, i) {
   const status = unitStatus(s, u);
   const p = unitProgress(s, u);
   const done = s.path.done[u.id];
   const sub = status === 'done' ? (done.skip ? 'تجاوزتها بالاختبار' : `${words(u.ids.length)}، نتيجتك ${pct(done.score)}`)
     : p.learned ? `تعلّمت ${p.learned} من ${words(u.ids.length)}` : words(u.ids.length);
-  const body = [node(status, u.n),
+  const body = [h('span', { class: 'stop-node' }, status === 'current' ? roadCar() : null, node(status, u.n)),
     h('span', { class: 'stop-body' }, h('strong', null, u.title), h('small', { class: 'muted' }, sub)),
-    h('span', { class: 'stop-end' }, status === 'current' ? 'أنت هنا' : status === 'locked' ? icon('lock', 16) : status === 'open' ? 'مفتوحة' : icon('arrowLeft', 16))];
-  return h('li', { class: `stop ${status}`, 'aria-current': status === 'current' ? 'step' : null },
+    h('span', { class: 'stop-end' }, status === 'current' ? 'أنت هنا' : status === 'open' ? 'مفتوحة' : null)];
+  return h('li', { class: `stop ${status} ${i % 2 ? 'at-left' : 'at-right'}`, 'aria-current': status === 'current' ? 'step' : null },
     status === 'locked' ? h('div', { class: 'stop-row', title: 'تفتح بعد ما تنجح في اختبار الوحدة اللي قبلها' }, body) : h('a', { class: 'stop-row', href: `#/path/${u.id}` }, body));
 }
 
@@ -48,7 +108,7 @@ function partCard(s, level, part, opened) {
   return h('details', { class: 'card part', open: opened },
     h('summary', null, h('h2', null, `الجزء ${part}`), h('span', { class: 'muted' }, range),
       h('span', { class: `small part-when ${done === units.length ? 'good-text' : 'muted'}` }, done === units.length ? 'مكتمل' : `خلصت ${done} من ${units.length}`)),
-    h('ol', { class: 'stops' }, units.map((u) => stopRow(s, u))));
+    roadMap(s, level, units));
 }
 
 /** بطاقة «وحدتك الآن»: زر واحد واضح للخطوة التالية */
@@ -73,7 +133,7 @@ function levelTestCard(s, level) {
   const ready = lp.done === lp.total;
   const text = pass ? `نجحت فيه بنتيجة ${pct(pass.score)}`
     : `${PATH.levelTest} سؤال من كل كلمات ${level}. تنجح إذا جاوبت ${needed(PATH.levelTest)} صح${next ? `، وينفتح لك ${next}` : '، وتكون أنهيت المسار كله'}`;
-  return h('section', { class: `card finish ${pass ? 'passed' : ''}` }, h('span', { class: 'exit exit-goal' }, next || icon('trophy', 18)),
+  return h('section', { class: `card finish ${pass ? 'passed' : ''}` }, next ? h('span', { class: 'exit exit-goal' }, next) : art('trophy', 'trophy', 18),
     h('div', { class: 'grow' }, h('h2', null, `اختبار مستوى ${level}`), h('p', { class: 'muted small' }, text)),
     pass ? icon('check', 18, 'good-text')
       : h('a', { class: `btn ${ready ? 'btn-primary' : 'btn-ghost'}`, href: `#/test/${level}` }, ready ? 'ادخل الاختبار' : `تعرف كلمات ${level}؟ اختبر نفسك`));
@@ -250,6 +310,7 @@ const testPage = {
               res.levelDone && !cur.path.levels[u.level] ? h('a', { class: 'btn btn-primary btn-lg', href: `#/test/${u.level}` }, `اختبار مستوى ${u.level}`)
                 : res.next ? h('a', { class: 'btn btn-primary btn-lg', href: `#/path/${res.next.id}` }, `ابدأ الوحدة ${res.next.n}`) : null,
               h('a', { class: 'btn btn-ghost btn-lg', href: '#/path' }, 'المسار'))));
+          showResult(root.querySelector('.summary'), true);
         },
       }));
       return root;
@@ -276,6 +337,7 @@ const testPage = {
             h('div', { class: 'row-center gap wrap' },
               h('a', { class: 'btn btn-primary btn-lg', href: '#/path' }, next ? `ابدأ ${next.id}` : 'المسار'),
               res.passed ? null : h('button', { class: 'btn btn-ghost btn-lg', onClick: () => ctx.refresh() }, 'أعد الاختبار'))));
+          showResult(root.querySelector('.summary'), res.passed);
         },
       }));
       return root;

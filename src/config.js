@@ -3,7 +3,7 @@
 export const APP = {
   name: 'مسار',
   nameEn: 'EnglishPath',
-  version: '1.9.4',
+  version: '2.0.0',
   credit: { text: 'تم توجيه التطبيق بواسطة', name: 'ريـــــــــان', handle: '5nee3a' },
   channel: { text: 'ادعموا القناة من هنا', url: 'https://www.youtube.com/@5nee3a' },
   // «بلّغ عن مشكلة»: صفحة القناة، وفيها زر «تواصل معي»
@@ -42,6 +42,12 @@ export const PATH = {
   place: [[8, 6], [8, 6], [12, 11], [12, 11]],
 };
 
+// أشهر 3000 كلمة (engine/top.js)
+export const TOP = {
+  lesson: 10,         // كلمات جديدة في كل جلسة، ضعف درس المسار: من يدخل هذا القسم يبي يمشي أسرع
+  test: 20,           // أسئلة اختبار الخطوة من كلماتها الـ100
+};
+
 // جمل ألعاب (data/gameLines.js)
 export const LINES = {
   order: 2,           // كم سؤال «رتّب اللي سمعته» في كل اختبار
@@ -65,6 +71,7 @@ export const ECONOMY = {
     dialogueStar: 5,        // لكل نجمة جديدة في المحادثة
     unitPass: 25,           // أول نجاح في اختبار وحدة
     unitPerfect: 10,        // نجاح بدون أي خطأ
+    topStep: 100,           // أول نجاح في اختبار خطوة من «أشهر 3000 كلمة» (100 كلمة)
     levelPass: 150,         // النجاح في اختبار مستوى
     sentenceGame: 1,        // لكل جملة صحيحة في لعبة رتّب الجملة
     aiStory: 10,            // إنهاء قصة كتبها Gemini واختبارها

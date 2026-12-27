@@ -1,0 +1,167 @@
+/* =========================================================
+   حركة الموقع: المشهد الحي، وردة الفعل على كل ضغطة، والتنقّل.
+   كلها على المكان والحجم والدوران والشفافية، ومن اختار «تقليل الحركة» في جهازه تقف عنده (app.css).
+   ========================================================= */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
+
+/* ---------- الضغط ---------- */
+.btn, .option, .top-step, .game-card, .pick, .nav-item, .bottom-item, .tab, .chip-btn, .icon-btn, .story-card, .book-card, .choice, .tile, .level-card, .goal-card, .pill, .sign-row {
+  transition: background-color .14s var(--ease), color .14s var(--ease), border-color .14s var(--ease), opacity .14s var(--ease), scale .32s var(--spring), translate .32s var(--spring), transform .14s var(--ease), box-shadow .14s var(--ease);
+}
+:is(.btn, .option, .chip-btn, .icon-btn, .tab, .choice, .tile, .level-card, .goal-card):active:not(:disabled) { scale: .95; transition-duration: .14s, .14s, .14s, .14s, .08s, .08s, .06s, .06s; }
+:is(.top-step, .game-card, .pick, .story-card, .book-card, .more-panel .nav-item, .bottom-item):active { scale: .96; transition-duration: .14s, .14s, .14s, .14s, .08s, .08s, .06s, .06s; }
+.btn:active:not(:disabled) { transform: none; }
+:root:is([data-skin="toon"], [data-skin="pixel"]) .btn:active:not(:disabled) { scale: none; } /* أزرارها تنضغط على ظلها */
+@media (hover: hover) {
+  :is(.top-step, .game-card, .story-card, .book-card):hover { translate: 0 -4px; }
+  .nav-item:hover .art img, .pick:hover .art img { animation: wiggle .5s var(--ease); }
+}
+@keyframes wiggle { 25% { rotate: -9deg; scale: 1.1; } 60% { rotate: 7deg; scale: 1.08; } }
+
+/* مشهد نزلت عنه: يوقف (motion.js) */
+.away, .away *, .away *::before, .away *::after { animation-play-state: paused !important; }
+
+/* ---------- السيارة ---------- */
+.t3-car { transform-origin: 50% 100%; animation: idle .46s ease-in-out infinite alternate; }
+@keyframes idle { to { translate: 0 -1.2%; } }
+.t3-car .whl { position: absolute; top: 74.4%; width: 10.8%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #a87345 0 17%, transparent 19%), repeating-conic-gradient(rgba(150, 98, 52, .85) 0 22deg, transparent 22deg 72deg); -webkit-mask: radial-gradient(circle, #000 60%, transparent 63%); mask: radial-gradient(circle, #000 60%, transparent 63%); }
+.t3-car .whl.a { left: 14.2%; } .t3-car .whl.b { left: 75%; }
+.t3-car .puff { position: absolute; left: 98%; bottom: 9%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, .75); opacity: 0; animation: puff 2.8s ease-out infinite; }
+.t3-car .puff.b { animation-delay: .5s; width: 7%; }
+.t3-car.driving .puff { animation-duration: .7s; }
+@keyframes puff { 0% { opacity: .8; translate: 0 0; scale: .4; } 34%, 100% { opacity: 0; translate: 240% -130%; scale: 2.2; } }
+:root[data-theme="dark"] .t3-car .puff { background: rgba(200, 212, 236, .4); }
+.t3-route .t3-car { pointer-events: auto; cursor: pointer; }
+.stop-node .t3-car .puff { display: none; }
+
+/* ---------- السماء ---------- */
+.t3-sky { position: absolute; inset: 0; pointer-events: none; translate: calc(var(--mx, 0) * -14px) calc(var(--my, 0) * -6px); transition: translate .7s var(--ease); }
+/* ممر بعرض المشهد: النسبة في الحركة تصير من عرض المشهد نفسه */
+.t3-lane { position: absolute; inset-inline: 0; height: 0; animation: cross 70s linear infinite; }
+@keyframes cross { from { transform: translateX(-28%); } to { transform: translateX(112%); } }
+@keyframes cross-back { from { transform: translateX(112%); } 62%, to { transform: translateX(-28%); } }
+.t3-sky .t3-cloud { left: 0; top: 0; animation: none; }
+.t3-lane.c1 { top: 9%; animation-delay: -26s; } .t3-lane.c2 { top: 28%; animation-duration: 104s; animation-delay: -56s; } .t3-lane.c3 { top: 4%; animation-duration: 126s; animation-delay: -104s; }
+.t3-lane.c2 .t3-cloud { width: 9%; opacity: .9; } .t3-lane.c3 .t3-cloud { width: 7%; opacity: .75; }
+.t3-lane.fly { top: 3%; animation: cross-back 30s linear 3s infinite backwards; }
+.t3-plane { position: absolute; left: 0; width: 8.5%; min-width: 58px; aspect-ratio: 220 / 84; background: url("../art/plane.webp") center / contain no-repeat; animation: sway 2.6s ease-in-out infinite alternate; }
+.t3-plane::after { content: ""; position: absolute; left: 96%; top: 66%; width: 130%; height: 3px; border-radius: 2px; background: linear-gradient(to right, rgba(255, 255, 255, .85), transparent); }
+.t3-balloon { position: absolute; left: 17.5%; top: 6%; width: 5.4%; aspect-ratio: 150 / 226; background: url("../art/balloon.webp") center / contain no-repeat; translate: calc(var(--mx, 0) * -10px) 0; animation: float 5.5s ease-in-out infinite alternate; }
+.t3-lane.birds { top: 34%; color: rgba(23, 38, 58, .62); animation: cross 38s linear -9s infinite; }
+.t3-birds { position: absolute; left: 0; display: block; width: 62px; height: 26px; }
+.t3-birds i { position: absolute; width: 16px; height: 6px; animation: flap .42s ease-in-out infinite alternate; }
+.t3-birds i::before, .t3-birds i::after { content: ""; position: absolute; top: 0; width: 9px; height: 7px; border-top: 2px solid currentColor; border-radius: 60% 60% 0 0; }
+.t3-birds i::before { left: 0; } .t3-birds i::after { right: 0; }
+.t3-birds i:nth-child(1) { left: 26px; top: 0; } .t3-birds i:nth-child(2) { left: 0; top: 11px; scale: .8; animation-delay: -.2s; } .t3-birds i:nth-child(3) { left: 44px; top: 14px; scale: .7; animation-delay: -.33s; }
+@keyframes flap { from { transform: scaleY(1.25); } to { transform: scaleY(.25); } }
+@keyframes sway { from { rotate: -1.5deg; translate: 0 0; } to { rotate: 1.5deg; translate: 0 6px; } }
+@keyframes float { from { transform: translateY(-5%) rotate(-2deg); } to { transform: translateY(7%) rotate(2deg); } }
+.t3-shoot { display: none; position: absolute; top: 7%; left: 44%; width: 96px; height: 2px; border-radius: 2px; background: linear-gradient(to right, #fff, transparent); opacity: 0; rotate: -24deg; animation: shoot 9s linear 2s infinite; }
+@keyframes shoot { 0% { opacity: 0; transform: translateX(160px); } 1.5% { opacity: 1; } 7% { opacity: 0; transform: translateX(-190px); } 100% { opacity: 0; transform: translateX(-190px); } }
+:root[data-theme="dark"] :is(.t3-balloon, .t3-lane.birds) { display: none; }
+:root[data-theme="dark"] .t3-shoot { display: block; }
+:root[data-theme="dark"] .t3-plane { filter: brightness(.62) saturate(.85); }
+:root[data-theme="dark"] .t3-plane::before { content: ""; position: absolute; left: 34%; top: 82%; width: 5px; height: 5px; border-radius: 50%; background: #ff6a58; box-shadow: 0 0 8px 2px #ff6a58; animation: blink 1.4s steps(2, jump-none) infinite; }
+:root[data-theme="dark"] .trip-3d::before { animation: twinkle 3.4s ease-in-out infinite alternate; }
+@keyframes twinkle { to { opacity: .4; } }
+@keyframes blink { from { opacity: 1; } to { opacity: 0; } }
+
+/* بقية الأشكال: كل مركبة بطريقتها */
+.trip:not([data-art="pixel"]) .trip-car { animation: idle-2 .5s ease-in-out infinite alternate; }
+.trip[data-art="notebook"] .trip-car { animation: glide 2.8s ease-in-out infinite alternate; }
+.trip[data-art="pixel"] .trip-car { animation: idle-2 .7s steps(2, jump-none) infinite alternate; }
+.trip-cloud { animation: px-drift 16s steps(24) infinite alternate; } .trip-cloud.b { animation-duration: 22s; animation-direction: alternate-reverse; }
+.trip-coin:not(.got) svg { animation: coin 1.6s steps(6) infinite; }
+@keyframes idle-2 { to { translate: 0 -2px; } }
+@keyframes glide { from { translate: 0 4px; rotate: -2deg; } to { translate: 0 -8px; rotate: 3deg; } }
+@keyframes px-drift { from { translate: -48px 0; } to { translate: 48px 0; } }
+@keyframes coin { 50% { scale: .1 1; } }
+
+/* ---------- المجسمات ---------- */
+.page-art .art img { animation: bob 3.2s ease-in-out infinite alternate; }
+@keyframes bob { from { translate: 0 2px; rotate: -1.5deg; } to { translate: 0 -5px; rotate: 2deg; } }
+/* مجسم واحد يتحرك كل شوي، مو كلهم مع بعض */
+:is(.game-card:not(.locked), .pick) .art img { animation: nudge 11s var(--ease) infinite; }
+:is(.game-card, .pick):nth-child(2) .art img { animation-delay: 1.6s; } :is(.game-card, .pick):nth-child(3) .art img { animation-delay: 3.2s; } :is(.game-card, .pick):nth-child(4) .art img { animation-delay: 4.8s; }
+:is(.game-card, .pick):nth-child(5) .art img { animation-delay: 6.4s; } :is(.game-card, .pick):nth-child(6) .art img { animation-delay: 8s; } :is(.game-card, .pick):nth-child(n+7) .art img { animation-delay: 9.6s; }
+@keyframes nudge { 0%, 6%, 100% { rotate: 0deg; translate: 0 0; } 1.5% { rotate: -8deg; translate: 0 -6px; } 3.5% { rotate: 6deg; translate: 0 -2px; } }
+
+/* ---------- خريطة المسار ---------- */
+:is(.p-palm, .p-palms, .p-tree, .p-trees, .p-flag) { transform-origin: 100% 38%; animation: breeze 4.6s ease-in-out infinite alternate; }
+:is(.p-palm, .p-palms, .p-tree, .p-trees, .p-flag)[style*="left"] { transform-origin: 0% 38%; }
+.map-prop:nth-of-type(3n) { animation-duration: 5.8s; animation-delay: -2s; }
+@keyframes breeze { from { rotate: -1.6deg; } to { rotate: 2.2deg; } }
+.stop.current .stop-node .exit { animation: here 1.8s ease-in-out infinite alternate; }
+@keyframes here { from { box-shadow: 0 3px 0 rgba(30, 20, 8, .28), 0 0 0 0 rgba(255, 197, 47, .75); } to { box-shadow: 0 3px 0 rgba(30, 20, 8, .28), 0 0 0 9px rgba(255, 197, 47, 0); } }
+
+/* ---------- السؤال والإجابة ---------- */
+.review-card { animation: card-in .42s var(--ease); }
+@keyframes card-in { from { opacity: 0; transform: translateX(-36px) rotate(-1deg); } }
+.review-card .options .option { animation: opt-in .38s var(--ease) backwards; }
+.review-card .options .option:nth-child(1) { animation-delay: .06s; } .review-card .options .option:nth-child(2) { animation-delay: .11s; } .review-card .options .option:nth-child(3) { animation-delay: .16s; } .review-card .options .option:nth-child(4) { animation-delay: .21s; }
+@keyframes opt-in { from { opacity: 0; translate: 0 14px; } }
+.option.correct, .review-card .options .option.correct { animation: win .5s var(--spring); }
+.option.wrong, .review-card .options .option.wrong { animation: shake .36s var(--ease); }
+@keyframes win { 35% { scale: 1.045; } }
+.options:has(.correct) .option:not(.correct, .wrong) { opacity: .5; }
+.option :is(.opt-num) { transition: background-color .14s var(--ease), border-color .14s var(--ease); }
+:is(.option.correct, .option.wrong) .opt-num { position: relative; border-color: transparent; background: var(--good); font-size: 0; } .option.wrong .opt-num { background: var(--bad); }
+.option.correct .opt-num::after { content: ""; width: 5px; height: 9px; margin-top: -4px; border: solid var(--surface); border-width: 0 2px 2px 0; rotate: 45deg; animation: tick .34s var(--spring) .06s backwards; }
+.option.wrong .opt-num::after { content: ""; width: 10px; height: 10px; margin-top: -2px; background: linear-gradient(45deg, transparent 43%, var(--surface) 43% 57%, transparent 57%), linear-gradient(-45deg, transparent 43%, var(--surface) 43% 57%, transparent 57%); }
+@keyframes tick { from { scale: 0; } }
+.spell-input.correct { animation: win .5s var(--spring); } .spell-input.wrong { animation: shake .36s var(--ease); }
+.tile.done { animation: win .5s var(--spring); }
+.word-big { animation: word-in .5s var(--spring); }
+@keyframes word-in { from { scale: .86; } }
+.pill-combo.hot .icon { transform-origin: 50% 90%; animation: flame .7s ease-in-out infinite alternate; }
+@keyframes flame { from { scale: 1 .94; rotate: -4deg; } to { scale: 1.12 1.18; rotate: 5deg; } }
+.bar.road.go .bar-fill::after { animation: bump .7s var(--ease); }
+@keyframes bump { 20% { rotate: 5deg; translate: 0 -4px; } 60% { rotate: -2deg; translate: 0 0; } }
+.pill.bump { animation: bumped .5s var(--spring); }
+@keyframes bumped { 40% { scale: 1.2; } }
+.ring svg circle:last-of-type { animation: ring-in 1.1s var(--ease); }
+@keyframes ring-in { from { stroke-dashoffset: var(--c); } }
+.summary > .art { width: 128px; margin: 0 auto -8px; animation: word-in .6s var(--spring); }
+
+.fx { position: fixed; inset: 0; z-index: 120; overflow: hidden; pointer-events: none; direction: ltr; }
+.fx > i { position: absolute; width: 9px; height: 13px; border-radius: 2px; background: #ffc52f; }
+.fx > i:nth-child(5n+1) { background: #e0332b; } .fx > i:nth-child(5n+2) { background: #2f6fd6; width: 8px; height: 8px; border-radius: 50%; } .fx > i:nth-child(5n+3) { background: #36a35f; } .fx > i:nth-child(5n+4) { background: #fff4de; box-shadow: 0 0 0 1px rgba(60, 40, 10, .14); }
+:root:is([data-skin="notebook"], [data-skin="board"], [data-skin="pixel"]) .fx > i { background: var(--brand); box-shadow: none; } :root:is([data-skin="notebook"], [data-skin="board"], [data-skin="pixel"]) .fx > i:nth-child(3n) { background: var(--good); }
+:root[data-skin="pixel"] .fx > i { width: 8px; height: 8px; border-radius: 0; }
+.fx-gem { position: absolute; color: #1698b4; } :root[data-theme="dark"] .fx-gem { color: #4cc9e2; }
+
+/* ---------- التنقّل ---------- */
+:root { view-transition-name: none; }
+::view-transition { pointer-events: none; }
+::view-transition-group(pick) { animation-duration: .5s; animation-timing-function: var(--ease); }
+::view-transition-old(pick), ::view-transition-new(pick) { animation-duration: .24s; height: 100%; width: 100%; object-fit: contain; }
+.entering .sign-row { animation: flip-in .5s var(--ease) backwards; transform-origin: 50% 0; }
+.entering .sign-row:nth-child(2) { animation-delay: .08s; } .entering .sign-row:nth-child(3) { animation-delay: .16s; } .entering .sign-row:nth-child(4) { animation-delay: .24s; } .entering .sign-row:nth-child(n+5) { animation-delay: .32s; }
+@keyframes flip-in { from { opacity: 0; transform: perspective(600px) rotateX(-70deg); } }
+.entering .bar:not(.road) .bar-fill, .entering .stack-bar .seg { transform-origin: 100% 50%; animation: grow .8s var(--ease) .12s backwards; }
+@keyframes grow { from { transform: scaleX(0); } }
+.bottom-item.active .art img { animation: hop .5s var(--ease); }
+.nav-item.active .art img { animation: hop .5s var(--ease); }
+@keyframes hop { 0% { scale: 1.1 .82; } 38% { translate: 0 -7px; scale: .94 1.1; } 70% { translate: 0 0; scale: 1.07 .93; } }
+
+@media (max-width: 760px) {
+  .t3-lane { animation-duration: 48s; } .t3-lane.c2 { animation-duration: 70s; } .t3-lane.c3 { animation-duration: 84s; }
+  .t3-lane.c1 { top: 16%; animation-delay: -17s; } .t3-lane.c2 { top: 36%; animation-delay: -36s; } .t3-lane.c3 { top: 6%; animation-delay: -70s; }
+  .t3-lane.c2 .t3-cloud { width: 17%; } .t3-lane.c3 .t3-cloud { width: 13%; }
+  .t3-lane.fly { top: 44%; animation-duration: 22s; } .t3-lane.birds { top: 27%; animation-duration: 26s; animation-delay: -4s; } .t3-birds { scale: .8; }
+  .t3-balloon { left: 8%; top: 24%; width: 12%; }
+  .t3-shoot { left: 30%; top: 12%; }
+  .more-sheet:not([hidden]) .more-panel { animation: sheet-in .44s var(--ease); }
+  .more-sheet:not([hidden]) .nav-item { animation: tile-in .44s var(--spring) backwards; }
+  .more-sheet .nav-item:nth-child(-n+3) { animation-delay: .05s; } .more-sheet .nav-item:nth-child(n+4) { animation-delay: .1s; } .more-sheet .nav-item:nth-child(n+7) { animation-delay: .15s; } .more-sheet .nav-item:nth-child(n+10) { animation-delay: .2s; }
+  .more-sheet.closing:not([hidden]) { opacity: 0; transition: opacity .2s var(--ease); pointer-events: none; }
+  .more-sheet.closing:not([hidden]) .more-panel { translate: 0 60%; transition: translate .2s cubic-bezier(.5, 0, .9, .5); }
+  @keyframes sheet-in { from { transform: translateY(70%); } }
+  @keyframes tile-in { from { opacity: 0; scale: .7; translate: 0 26px; } }
+  .more-btn[aria-expanded="true"] .art img { animation: hop .5s var(--ease); }
+}
+
+/* بطاقة معاينة الشكل صغيرة: مشهدها ثابت */
+.skin-demo *, .skin-demo *::before, .skin-demo *::after { animation: none !important; }
+.skin-demo :is(.t3-lane.fly, .t3-lane.birds, .t3-balloon, .t3-shoot, .puff, .t3-lane.c3) { display: none !important; }
+.skin-demo .t3-lane.c1 { transform: translateX(20%); } .skin-demo .t3-lane.c2 { transform: translateX(46%); }

@@ -14,6 +14,7 @@ import { initPWA } from './services/pwa.js';
 import { initVoiceNotice } from './ui/voiceNotice.js';
 import { initLook } from './services/look.js';
 import { initTap } from './services/tap.js';
+import { initMotion, enter, morph } from './ui/motion.js';
 import { checkUpdate } from './services/updates.js';
 import { openReport } from './ui/report.js';
 
@@ -57,8 +58,7 @@ function onRoute(feature, params, path) {
   setChrome(feature.chrome !== false, feature.session);
   setActive(path);
   document.title = `${feature.title} | مسار`;
-  render();
-  scrollTo(0, 0);
+  morph(getViewEl(), () => { render(); scrollTo(0, 0); enter(getViewEl()); });
 }
 
 async function boot() {
@@ -67,6 +67,7 @@ async function boot() {
   await initStore();
   initLook();
   initTap();
+  initMotion();
   lexicon.init(getState().custom.words);
   for (const f of FEATURES) addRoute(f.path, f);
   mount(document.getElementById('app'), createShell(FEATURES));

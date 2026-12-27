@@ -10,6 +10,7 @@ import { sentenceFits } from '../engine/sentence.js';
 import { sentenceBoard } from '../ui/sentenceBoard.js';
 import { speech } from '../services/speech.js';
 import { icon } from '../ui/icons.js';
+import { art } from '../ui/art.js';
 import { pageHeader, toast, confirmDialog, chip, speakButton } from '../ui/components.js';
 import { navigate } from '../core/router.js';
 import { pickWords, endGame } from '../games/common.js';
@@ -65,7 +66,7 @@ const hub = {
         const info = gamePlayInfo(s, g.id, today());
         const best = s.economy.games.best?.[g.id];
         return h('button', { class: `game-card card ${unlocked ? '' : 'locked'}`, onClick: () => navigate(`/games/${g.id}`) },
-          h('div', { class: 'game-icon' }, icon(unlocked ? g.icon : 'lock', 28)),
+          h('div', { class: 'game-art' }, art(g.id, g.icon, 28), unlocked ? null : h('span', { class: 'game-lock' }, icon('lock', 16))),
           h('h3', null, g.title),
           h('p', { class: 'muted small' }, g.desc),
           h('div', { class: 'row gap-sm wrap' },
@@ -92,7 +93,7 @@ const play = {
       root.replaceChildren(
         h('a', { href: '#/games', class: 'link back' }, icon('arrowRight', 16), 'الألعاب'),
         h('div', { class: 'card center-page' },
-          h('div', { class: 'game-icon big' }, icon(unlocked ? g.icon : 'lock', 40)),
+          h('div', { class: 'game-art big' }, art(g.id, g.icon, 40), unlocked ? null : h('span', { class: 'game-lock' }, icon('lock', 16))),
           h('h2', null, g.title),
           h('p', { class: 'muted' }, g.desc),
           !unlocked ? h('p', { class: 'muted small' }, `رصيدك ${s.economy.points} نقطة، تُفتح مرة واحدة وتبقى مفتوحة.`) : null,

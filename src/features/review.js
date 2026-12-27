@@ -9,6 +9,7 @@ import { lexicon, POS_LABELS, TOPIC_LABELS } from '../data/lexicon.js';
 import { buildQueue, processAnswer } from '../engine/session.js';
 import { answerMistake, mistakeText } from '../engine/mistakes.js';
 import { unitById, currentUnit, unitProgress, levelTestReady } from '../engine/path.js';
+import { topStep, isStepDone } from '../engine/top.js';
 import { pickType, buildQuestion, checkSpelling, spellingHint, sharesMeaning } from '../engine/questions.js';
 import { addPoints, spend, checkDailyGoal, logLedger } from '../engine/economy.js';
 import { calibrate, countAnswer } from '../engine/analytics.js';
@@ -21,6 +22,7 @@ import { questionView } from '../ui/question.js';
 import { mistakeQuestion, mistakeLines } from '../ui/mistakeCard.js';
 import { progressBar, ring, speakButton, levelBadge, chip, toast, emptyState } from '../ui/components.js';
 import { navigate } from '../core/router.js';
+import { flyPoints, pop, showResult } from '../ui/motion.js';
 
 const SLOW = 2000; // «جلسة على مهلك»: الخيارات تنفتح بعد ثانيتين
 const GRADE_TEXT = { 1: 'خطأ، سترجع لك قريباً', 2: 'صح، لكن بصعوبة', 3: 'صح', 4: 'صح وسريع' };
@@ -39,7 +41,7 @@ class ReviewSession {
   constructor(ctx) {
     this.ctx = ctx;
     this.mode = ctx.query.mode || 'normal';
-    this.unit = this.mode === 'unit' ? unitById(ctx.query.u) || currentUnit(getState()) : null;
+    this.unit = this.mode === 'unit' ? unitById(ctx.query.u) || topStep(ctx.query.u) || currentUnit(getState()) : null;
     this.slow = ctx.query.pace === 'slow';
     const max = Number(ctx.query.n) || undefined;
     const built = buildQueue(getState(), { mode: this.mode, unit: this.unit, type: ctx.query.type, max });
@@ -70,7 +72,7 @@ class ReviewSession {
     append(this.el, [
       h('div', { class: 'review-top' },
         h('button', { class: 'icon-btn', 'aria-label': 'إنهاء الجلسة', title: 'إنهاء الجلسة', onClick: () => this.finish(true) }, icon('x', 20)),
-        progressBar(progress, { label: 'تقدم الجلسة' }),
+        progressBar(progress, { kind: 'road', label: 'تقدم الجلسة' }),
         this.comboPill = h('span', { class: `pill pill-combo ${this.combo >= 3 ? 'hot' : ''}`, title: 'إجابات صحيحة متتالية' }, icon('flame', 14), h('span', null, this.combo)),
         this.pointsPill = h('span', { class: 'pill pill-points', title: 'نقاط هذه الجلسة' }, icon('gem', 14), h('span', null, `+${this.points}`))),
       this.reasons.length && this.done === 0 ? h('div', { class: 'notice' }, icon('brain', 16), this.reasons.join(' ')) : null,
@@ -163,6 +165,9 @@ class ReviewSession {
     this.comboPill.lastChild.textContent = this.combo;
     this.comboPill.classList.toggle('hot', this.combo >= 3);
     this.pointsPill.lastChild.textContent = `+${this.points}`;
+    if (this.combo) pop(this.comboPill);
+    const pill = this.pointsPill;
+    if (res.pts) requestAnimationFrame(() => flyPoints(this.el.querySelector('.option.correct, .spell-input, .review-card'), pill));
     if (res.comboBonus) toast(`${this.combo} إجابات صحيحة متتالية، +${res.comboBonus} نقاط`, 'good', 2000);
     if (res.goal) {
       toast(`اكتمل هدف اليوم. الستريك ${res.goal.streak} يوم، +${res.goal.bonus} نقاط`, 'good', 4500);
@@ -373,7 +378,8 @@ class ReviewSession {
         h('div', { class: 'row-center gap wrap' },
           this.testLink('btn-primary'),
           h('button', { class: `btn ${this.testLink() ? 'btn-ghost' : 'btn-primary'}`, onClick: () => this.ctx.refresh() }, icon('refresh', 16), this.unit ? 'الدرس التالي' : 'جلسة أخرى'),
-          h('a', { class: 'btn btn-ghost', href: this.unit ? `#/path/${this.unit.id}` : '#/' }, this.unit ? 'صفحة الوحدة' : 'الرئيسية'))));
+          h('a', { class: 'btn btn-ghost', href: this.unit ? (this.unit.top ? `#/top/${this.unit.n}` : `#/path/${this.unit.id}`) : '#/' }, this.unit ? (this.unit.top ? 'صفحة الخطوة' : 'صفحة الوحدة') : 'الرئيسية'))));
+    showResult(this.el.firstElementChild, summ.acc >= 0.8);
   }
 
   /** أين وصلت في وحدتك بعد هذه الجلسة */
@@ -382,14 +388,15 @@ class ReviewSession {
     if (!u) return null;
     const p = unitProgress(getState(), u);
     return h('div', { class: 'unit-line' },
-      h('div', { class: 'row space-between gap' }, h('strong', null, `الوحدة ${u.n}: ${u.title}`), h('span', { class: 'muted' }, `${p.learned} من ${p.total} كلمة`)),
-      progressBar(p.ratio, { label: 'كلمات الوحدة' }),
-      p.ready ? h('p', { class: 'small' }, 'خلصت كلماتها. انجح في اختبارها وتنفتح الوحدة التالية') : null);
+      h('div', { class: 'row space-between gap' }, h('strong', null, u.top ? `الخطوة ${u.n} من أشهر 3000 كلمة` : `الوحدة ${u.n}: ${u.title}`), h('span', { class: 'muted' }, `${p.learned} من ${p.total} كلمة`)),
+      progressBar(p.ratio, { label: u.top ? 'كلمات الخطوة' : 'كلمات الوحدة' }),
+      p.ready ? h('p', { class: 'small' }, u.top ? 'خلصت كلماتها، باقي اختبارها' : 'خلصت كلماتها. انجح في اختبارها وتنفتح الوحدة التالية') : null);
   }
 
   testLink(cls = '') {
     const s = getState();
     const u = this.unit || currentUnit(s);
+    if (u?.top) return unitProgress(s, u).ready && !isStepDone(s, u) ? h('a', { class: `btn ${cls}`, href: `#/top/${u.n}/test` }, `اختبار الخطوة ${u.n}`) : null;
     if (u && unitProgress(s, u).ready && !s.path.done[u.id]) return h('a', { class: `btn ${cls}`, href: `#/test/${u.id}` }, `اختبار الوحدة ${u.n}`);
     if (levelTestReady(s)) return h('a', { class: `btn ${cls}`, href: `#/test/${s.profile.level}` }, `اختبار مستوى ${s.profile.level}`);
     return null;

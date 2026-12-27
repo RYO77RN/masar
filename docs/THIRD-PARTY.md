@@ -19,6 +19,7 @@ The [MIT license](../LICENSE) covers Masar's own code and original content only.
 | [IBM Plex Sans Arabic](https://github.com/IBM/plex) | `assets/fonts/` | SIL OFL 1.1 |
 | [Overpass](https://github.com/RedHatOfficial/Overpass) | `assets/fonts/` | SIL OFL 1.1 |
 | [Marhey](https://github.com/namelatype/Marhey), [Lemonada](https://github.com/Gue3bara/Lemonada), [Kufam](https://github.com/originaltype/kufam), El Messiri | `assets/fonts/` | SIL OFL 1.1 |
+| Word order of the 3000-word section, based on the [New General Service List 1.2](https://www.newgeneralservicelist.com/new-general-service-list) by Browne, C., Culligan, B., and Phillips, J. Modified: British spellings, some words left out, pronoun forms, numbers, days, months and everyday words added | `src/data/top3000.js` | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and so is this file |
 | Icons based on [Lucide](https://lucide.dev) | `src/ui/icons.js` | ISC |
 
 Full texts: [voice](../assets/voice/LICENSE.txt), [IBM Plex](../assets/fonts/LICENSE-IBM-Plex.txt), [Overpass](../assets/fonts/LICENSE-Overpass.txt), [other fonts](../assets/fonts/LICENSE-looks.txt).

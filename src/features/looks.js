@@ -8,13 +8,13 @@ import { tap } from '../services/tap.js';
 import { navigate } from '../core/router.js';
 import { icon } from '../ui/icons.js';
 import { pageHeader, toast, chip, confirmDialog } from '../ui/components.js';
-import { tripScene } from '../ui/trip.js';
+import { tripScene, roadScene } from '../ui/trip.js';
 
 /** معاينة صغيرة حية تقرأ رموز الشكل من skins.css */
 function demo(skin) {
   const row = (a, b, c) => h('div', null, h('span', null, a), en(b), en(c));
   return h('div', { class: 'skin-demo', 'data-skin': skin.id, 'aria-hidden': 'true' },
-    tripScene({ skin: skin.id, done: 0.58, goal: 1, demo: true })
+    (skin.id === 'road' ? roadScene : tripScene)({ skin: skin.id, done: 0.58, goal: 1, demo: true })
       || h('div', { class: 'demo-sign' }, row('متوسط', 'Intermediate', '420'), row('فوق المتوسط', 'Upper', '1,180')),
     h('div', { class: 'demo-card' }, h('strong', null, 'جلسة اليوم'), h('small', null, '12 مراجعة و5 كلمات'), h('span', { class: 'demo-btn' }, 'ابدأ')),
     h('div', { class: 'demo-word' }, en('journey'), h('span', null, 'رحلة')));

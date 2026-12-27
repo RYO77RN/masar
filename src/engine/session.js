@@ -78,7 +78,7 @@ export function buildQueue(state, { mode = 'normal', unit = null, type = null, m
   }
 
   if (mode === 'unit' && unit) {
-    const fresh = nextNew(state, PATH.lesson, unit).map((id) => ({ id, isNew: true }));
+    const fresh = nextNew(state, unit.lesson || PATH.lesson, unit).map((id) => ({ id, isNew: true }));
     const known = unit.ids.filter((id) => state.cards[id]?.reps)
       .map((id) => ({ id, r: fsrs.currentR(state.cards[id], now), s: state.cards[id].s }))
       .sort((a, b) => (a.r - b.r) || (a.s - b.s))

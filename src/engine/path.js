@@ -139,13 +139,13 @@ function withTypes(entries, canListen) {
   });
 }
 
-/** أسئلة اختبار الوحدة: الكلمات التي أخطأت فيها أكثر أولاً، والباقي عشوائي */
-export function unitTest(state, u, { canListen = true } = {}) {
+/** أسئلة اختبار الوحدة (أو خطوة من أشهر 3000): الكلمات التي أخطأت فيها أكثر أولاً، والباقي عشوائي */
+export function unitTest(state, u, { canListen = true, size = PATH.test } = {}) {
   const weak = (id) => { const c = state.cards[id]; return c ? (c.fails || 0) + (c.lapses || 0) * 2 : 0; };
   const words = shuffle(unitWords(u));
-  const hard = [...words].sort((a, b) => weak(b.id) - weak(a.id)).filter((e) => weak(e.id) > 0).slice(0, Math.floor(PATH.test / 2));
+  const hard = [...words].sort((a, b) => weak(b.id) - weak(a.id)).filter((e) => weak(e.id) > 0).slice(0, Math.floor(size / 2));
   const rest = words.filter((e) => !hard.includes(e));
-  return withTypes(shuffle([...hard, ...rest].slice(0, PATH.test)), canListen);
+  return withTypes(shuffle([...hard, ...rest].slice(0, size)), canListen);
 }
 
 /** أسئلة اختبار المستوى: كلمات موزّعة على كل أجزاء المستوى */
