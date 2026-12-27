@@ -69,7 +69,7 @@ Masar (مسار, "path") teaches English to Arabic speakers. You learn today's w
         <source media="(prefers-color-scheme: dark)" srcset="images/top-dark.png">
         <img src="images/top-light.png" alt="The top 3000 words section: progress on the road, and the steps">
       </picture>
-      <p align="center"><b>Top 3000 words</b><br>30 open steps of 100 words each: listen, practise, then test yourself</p>
+      <p align="center"><b>Top 3000 words</b><br>30 open steps, each with 100 words and a test</p>
     </td>
     <td width="50%">
       <picture>

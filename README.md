@@ -71,7 +71,7 @@
         <source media="(prefers-color-scheme: dark)" srcset="docs/images/top-dark.png">
         <img src="docs/images/top-light.png" alt="قسم أشهر 3000 كلمة: التقدّم على الطريق والخطوات">
       </picture>
-      <p align="center"><b>أشهر 3000 كلمة</b><br>30 خطوة مفتوحة، كل خطوة 100 كلمة تسمعها وتتدرب عليها وتختبر نفسك</p>
+      <p align="center"><b>أشهر 3000 كلمة</b><br>30 خطوة مفتوحة، في كل خطوة 100 كلمة واختبار</p>
     </td>
     <td width="50%">
       <picture>
