@@ -4,7 +4,7 @@
   <picture>
     <source media="(max-width: 640px)" srcset="docs/images/hero-ar-phone.webp">
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/hero-ar-still.webp">
-    <img src="docs/images/hero-ar.webp" alt="طريق ليلي من قلعة طينية إلى برج الساعة في لندن، ولوحاته هي المستويات من A1 إلى C1. تعلّم الإنجليزية من A1 إلى C1 بالعربي، بدون حساب" width="100%">
+    <img src="docs/images/hero-ar.webp" alt="طريق ليلي من قلعة طينية إلى برج الساعة في لندن، ولوحاته هي المستويات من A1 إلى C1. تعلّم الإنجليزية من A1 إلى C1 بالعربي" width="100%">
   </picture>
 </p>
 

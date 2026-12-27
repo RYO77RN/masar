@@ -2,7 +2,7 @@
   <picture>
     <source media="(max-width: 640px)" srcset="images/hero-en-phone.webp">
     <source media="(prefers-reduced-motion: reduce)" srcset="images/hero-en-still.webp">
-    <img src="images/hero-en.webp" alt="A road at night from a mud-brick castle to the London clock tower. Its signs are the levels from A1 to C1. Learn English from A1 to C1, in Arabic. No account" width="100%">
+    <img src="images/hero-en.webp" alt="A road at night from a mud-brick castle to the London clock tower. Its signs are the levels from A1 to C1. Learn English from A1 to C1, in Arabic" width="100%">
   </picture>
 </p>
 
