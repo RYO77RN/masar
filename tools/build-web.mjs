@@ -22,7 +22,7 @@ await writeFile(path.join(WEB, '_headers'), `/*
 // صورة ووصف يطلعون لما ينرسل الرابط في واتساب وغيره (العنوان الكامل مطلوب)
 const SITE = 'https://masar-go.pages.dev';
 const TITLE = 'مسار: إنجليزي من A1 إلى C1، مشروح بالعربي';
-const ABOUT = '11,566 كلمة و77 درس قواعد، وقصص وبودكاست ومحادثات. مجاني وبدون حساب.';
+const ABOUT = '11,566 كلمة و77 درس قواعد، وقصص وبودكاست ومحادثات. بدون حساب.';
 await cp(path.join(ROOT, 'docs', 'images', 'social.jpg'), path.join(WEB, 'assets', 'social.jpg'));
 const html = await readFile(path.join(WEB, 'index.html'), 'utf8');
 if (!html.includes('</title>')) throw new Error('index.html: ما لقينا العنوان');
